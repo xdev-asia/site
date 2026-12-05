@@ -443,6 +443,7 @@ export const vi: Content = {
               "**Nguồn đám mây, tắt cho tới khi bạn kết nối:** Google Drive và Gmail, Microsoft 365 (OneDrive, Outlook) và Dropbox, chỉ với quyền đọc. Ứng dụng đăng nhập tài khoản của bạn bằng OAuth, liệt kê tệp hoặc thư và tải những cái bạn chọn thẳng về điện thoại. Mã đăng nhập nằm trong bộ nhớ của ứng dụng trên điện thoại và không bao giờ gửi cho chúng tôi.",
               "**Agent Skills:** đọc tệp SKILL.md công khai trên GitHub.",
               "**Tìm kiếm web qua MCP, tắt cho tới khi bạn bật:** nội dung agent gửi cho tool, ví dụ câu tìm kiếm, được gửi tới máy chủ bạn đã bật (ví dụ Exa), theo chính sách của nhà cung cấp đó.",
+              "**Đọc trang web, tắt cho tới khi bạn bật:** khi agent đọc link bạn đưa (trang web hoặc nguồn tin RSS), xEdge tải trang đó trực tiếp từ website của nó. Website thấy yêu cầu và địa chỉ IP của bạn như với mọi trình duyệt; xEdge không gửi kèm tài khoản hay dữ liệu cá nhân nào khác.",
             ],
           },
           "**Dữ liệu người dùng Google.** xEdge chỉ dùng dữ liệu từ Google API để hiện tệp và thư của bạn và trả lời câu hỏi của bạn trên điện thoại. Ứng dụng không dùng dữ liệu này cho quảng cáo, không bán hay chuyển cho bên khác, và không dùng để huấn luyện mô hình AI. Việc xEdge sử dụng và chuyển thông tin nhận từ Google API tuân thủ [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), bao gồm các yêu cầu Limited Use.",
