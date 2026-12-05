@@ -443,6 +443,7 @@ export const en: Content = {
               "**Cloud sources, off until you connect them:** Google Drive and Gmail, Microsoft 365 (OneDrive, Outlook) and Dropbox, with read-only access. The app signs in to your account with OAuth, lists your files or emails and downloads the ones you pick straight to the phone. Sign-in tokens stay in the app's storage on the phone and are never sent to us.",
               "**Agent Skills:** reads public SKILL.md files from GitHub.",
               "**Web search with MCP, off until you turn it on:** what the agent sends to the tool, such as a search query, goes to the server you turned on (for example Exa), under that provider's policy.",
+              "**Read web pages, off until you turn it on:** when the agent reads a link you give it (a web page or an RSS feed), xEdge downloads that page straight from its website. The site sees the request and your IP address, as with any browser; xEdge sends no account or other personal data with it.",
             ],
           },
           "**Google user data.** xEdge uses data from Google APIs only to show you your files and emails and to answer your questions on your phone. It does not use this data for ads, does not sell it or pass it to others, and does not use it to train AI models. xEdge's use and transfer of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.",
