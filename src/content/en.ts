@@ -1,6 +1,6 @@
 import type { Content } from "./types";
 
-const UPDATED = "Effective 25 November 2026";
+const UPDATED = "Effective 5 December 2026";
 
 export const en: Content = {
   meta: {
@@ -199,7 +199,7 @@ export const en: Content = {
         id: "scope",
         title: "What these terms cover",
         blocks: [
-          "These terms are an agreement between you and xDev (\"we\"). They cover every app, website and online service that we publish and that links to this page: the xDev account, the Hungi app and this website. Together we call them \"the apps\".",
+          "These terms are an agreement between you and xDev (\"we\"). They cover every app, website and online service that we publish and that links to this page: the xDev account, the Hungi and xEdge apps and this website. Together we call them \"the apps\".",
           "By installing or using an app you accept these terms. If you do not accept them, do not use the apps.",
           "An app may add terms of its own, shown in the app or on its store page. Where those differ from this page, the app's own terms apply to that app.",
         ],
@@ -267,6 +267,19 @@ export const en: Content = {
         ],
       },
       {
+        id: "xedge",
+        title: "xEdge",
+        blocks: [
+          "xEdge is xDev's AI assistant that runs on your phone. It is free, has no ads and needs no account.",
+          "**AI models.** xEdge downloads open AI models (such as Google's Gemma) from Hugging Face and runs them on your device. Each model keeps its own licence, named in the app.",
+          "**Content made with AI.** Answers, summaries, translations, transcripts and edited photos are made by AI on your device. They can be wrong, incomplete or out of date. Check important information. xEdge is not professional advice, such as medical, legal or financial advice.",
+          "**Actions you ask for.** When you ask, the agent can add notes, tasks, reminders and calendar events. Each answer shows the steps it took, so you can check them.",
+          "**Skills and MCP servers you add.** Agent Skills (from GitHub) and MCP servers are made by others. Add only those you trust: their text and tool results go to the AI model and can steer its answers. xEdge only reads the text of a skill; it never runs code from it.",
+          "**Connected services.** Google Drive, Gmail, Microsoft 365, Dropbox and any MCP server you turn on are covered by their own terms (see [Other companies' tools and services](#third-party)).",
+          "Apple's standard licence ([EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)) also applies to the iPhone version.",
+        ],
+      },
+      {
         id: "your-data",
         title: "Your files and content",
         blocks: [
@@ -300,7 +313,7 @@ export const en: Content = {
         id: "third-party",
         title: "Other companies' tools and services",
         blocks: [
-          "The apps can work with tools and services from other companies, such as coding agents, GitHub or Docker. Your use of those is covered by their own terms, and we are not responsible for them.",
+          "The apps can work with tools and services from other companies, such as coding agents, GitHub, Docker, Google Drive or Hugging Face. Your use of those is covered by their own terms, and we are not responsible for them.",
         ],
       },
       {
@@ -348,7 +361,7 @@ export const en: Content = {
     title: "Privacy Policy",
     stamp: `All xDev apps, websites and services · ${UPDATED}`,
     summary:
-      "We do not sell data. Our developer tools work on your device, with no advertising and no analytics. Hungi stores your account and learning progress on our server, uses Firebase statistics and crash reports (you can turn them off in the app), and its free version has ads; the Hungi section below lists each one.",
+      "We do not sell data. Our developer tools work on your device, with no advertising and no analytics. Hungi stores your account and learning progress on our server, uses Firebase statistics and crash reports (you can turn them off in the app), and its free version has ads; the Hungi section below lists each one. xEdge runs its AI on your phone and keeps your chats and documents there.",
     sections: [
       {
         id: "scope",
@@ -413,6 +426,31 @@ export const en: Content = {
         ],
       },
       {
+        id: "xedge",
+        title: "xEdge (iOS, Android)",
+        blocks: [
+          "xEdge runs its AI model on your phone. xDev has no server for xEdge and receives none of your data.",
+          {
+            list: [
+              "**On your phone only:** chats, voice questions, photos, the documents and emails you add, notes, tasks, reminders, and the calendar events it reads or adds. Deleting a chat, a document or the app deletes them.",
+              "**Permissions** are asked only when you use the feature: microphone, camera and photos, calendar, speech recognition (on the device) and notifications.",
+            ],
+          },
+          "xEdge goes online only for these:",
+          {
+            list: [
+              "**Model download:** model files from Hugging Face. No data of yours is sent.",
+              "**Cloud sources, off until you connect them:** Google Drive and Gmail, Microsoft 365 (OneDrive, Outlook) and Dropbox, with read-only access. The app signs in to your account with OAuth, lists your files or emails and downloads the ones you pick straight to the phone. Sign-in tokens stay in the app's storage on the phone and are never sent to us.",
+              "**Agent Skills:** reads public SKILL.md files from GitHub.",
+              "**Web search with MCP, off until you turn it on:** what the agent sends to the tool, such as a search query, goes to the server you turned on (for example Exa), under that provider's policy.",
+            ],
+          },
+          "**Google user data.** xEdge uses data from Google APIs only to show you your files and emails and to answer your questions on your phone. It does not use this data for ads, does not sell it or pass it to others, and does not use it to train AI models. xEdge's use and transfer of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.",
+          "**No ads, no analytics.** xEdge has no ads, advertising identifiers or usage analytics.",
+          "**Crash reports (Android only).** If you turn on Settings → Send anonymous crash reports, Firebase Crashlytics (Google) receives technical details of a crash and of the device, never your chats, notes or photos. It is off by default. The Android app also downloads its settings from Firebase Remote Config, at most every 12 hours. The iPhone app uses neither.",
+        ],
+      },
+      {
         id: "websites",
         title: "This website",
         blocks: [
@@ -436,7 +474,7 @@ export const en: Content = {
       {
         id: "children",
         title: "Children",
-        blocks: ["Our apps are for adults: developer tools and Hungi. They are not directed at children, and we do not knowingly collect data from children under 13."],
+        blocks: ["Our apps are for adults: developer tools, Hungi and xEdge. They are not directed at children, and we do not knowingly collect data from children under 13."],
       },
       {
         id: "changes",
@@ -462,6 +500,7 @@ export const en: Content = {
           {
             list: [
               "Hungi: [duy@xdev.asia](mailto:duy@xdev.asia). To delete your account, see [Delete your Hungi account](/delete-account/).",
+              "xEdge: [duy@xdev.asia](mailto:duy@xdev.asia?subject=xEdge). Your chats and documents stay on your phone: delete them in the app, or delete the app to remove everything.",
               "xDev UI: [open an issue](https://github.com/xdev-asia/xdev-ui/issues)",
               "Your account or your data: [duy@xdev.asia](mailto:duy@xdev.asia)",
             ],
