@@ -1,6 +1,6 @@
 import type { Content } from "./types";
 
-const UPDATED = "Có hiệu lực từ 25/11/2026";
+const UPDATED = "Có hiệu lực từ 05/12/2026";
 
 export const vi: Content = {
   meta: {
@@ -199,7 +199,7 @@ export const vi: Content = {
         id: "scope",
         title: "Phạm vi của điều khoản",
         blocks: [
-          "Điều khoản này là thoả thuận giữa bạn và xDev (\"chúng tôi\"). Nó áp dụng cho mọi ứng dụng, trang web và dịch vụ trực tuyến do chúng tôi phát hành và có dẫn tới trang này: tài khoản xDev, ứng dụng Hungi và trang web này. Dưới đây gọi chung là \"ứng dụng\".",
+          "Điều khoản này là thoả thuận giữa bạn và xDev (\"chúng tôi\"). Nó áp dụng cho mọi ứng dụng, trang web và dịch vụ trực tuyến do chúng tôi phát hành và có dẫn tới trang này: tài khoản xDev, ứng dụng Hungi, ứng dụng xEdge và trang web này. Dưới đây gọi chung là \"ứng dụng\".",
           "Khi cài đặt hoặc sử dụng ứng dụng, bạn chấp nhận điều khoản này. Nếu không chấp nhận, bạn đừng sử dụng ứng dụng.",
           "Một ứng dụng có thể có thêm điều khoản riêng, hiển thị trong ứng dụng hoặc trên trang cửa hàng của nó. Chỗ nào khác với trang này thì điều khoản riêng được áp dụng cho ứng dụng đó.",
         ],
@@ -267,6 +267,19 @@ export const vi: Content = {
         ],
       },
       {
+        id: "xedge",
+        title: "xEdge",
+        blocks: [
+          "xEdge là trợ lý AI chạy ngay trên điện thoại của xDev. Ứng dụng miễn phí, không quảng cáo và không cần tài khoản.",
+          "**Mô hình AI.** xEdge tải các mô hình AI mở (ví dụ Gemma của Google) từ Hugging Face và chạy chúng trên máy bạn. Mỗi mô hình giữ giấy phép riêng, ghi trong ứng dụng.",
+          "**Nội dung do AI tạo.** Câu trả lời, bản tóm tắt, bản dịch, bản chép lời và ảnh đã sửa do AI tạo trên máy bạn. Chúng có thể sai, thiếu hoặc đã cũ. Hãy kiểm tra thông tin quan trọng. xEdge không phải lời khuyên chuyên môn, như y tế, pháp lý hay tài chính.",
+          "**Việc bạn nhờ làm.** Khi bạn yêu cầu, agent có thể thêm ghi chú, việc cần làm, nhắc việc và sự kiện lịch. Mỗi câu trả lời hiện các bước agent đã làm để bạn kiểm tra.",
+          "**Kỹ năng và máy chủ MCP bạn thêm.** Agent Skills (từ GitHub) và máy chủ MCP do người khác làm. Chỉ thêm những gì bạn tin cậy: nội dung và kết quả của chúng được đưa cho mô hình AI và có thể ảnh hưởng tới câu trả lời. xEdge chỉ đọc phần chữ của kỹ năng, không bao giờ chạy code trong đó.",
+          "**Dịch vụ bạn kết nối.** Google Drive, Gmail, Microsoft 365, Dropbox và máy chủ MCP bạn bật tuân theo điều khoản của chính các bên đó (xem [Công cụ và dịch vụ của bên khác](#third-party)).",
+          "Điều khoản sử dụng chuẩn của Apple ([EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)) cũng áp dụng cho bản iPhone.",
+        ],
+      },
+      {
         id: "your-data",
         title: "Tệp và nội dung của bạn",
         blocks: [
@@ -300,7 +313,7 @@ export const vi: Content = {
         id: "third-party",
         title: "Công cụ và dịch vụ của bên khác",
         blocks: [
-          "Các ứng dụng có thể làm việc với công cụ và dịch vụ của công ty khác, như coding agent, GitHub hay Docker. Việc bạn dùng chúng tuân theo điều khoản của chính các bên đó, và chúng tôi không chịu trách nhiệm về chúng.",
+          "Các ứng dụng có thể làm việc với công cụ và dịch vụ của công ty khác, như coding agent, GitHub, Docker, Google Drive hay Hugging Face. Việc bạn dùng chúng tuân theo điều khoản của chính các bên đó, và chúng tôi không chịu trách nhiệm về chúng.",
         ],
       },
       {
@@ -348,7 +361,7 @@ export const vi: Content = {
     title: "Chính sách quyền riêng tư",
     stamp: `Mọi ứng dụng, trang web và dịch vụ của xDev · ${UPDATED}`,
     summary:
-      "Chúng tôi không bán dữ liệu. Các công cụ cho lập trình viên chạy trên thiết bị của bạn, không quảng cáo, không analytics. Hungi lưu tài khoản và tiến độ học trên máy chủ của chúng tôi, có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và bản miễn phí có quảng cáo; mục Hungi bên dưới ghi rõ từng thứ.",
+      "Chúng tôi không bán dữ liệu. Các công cụ cho lập trình viên chạy trên thiết bị của bạn, không quảng cáo, không analytics. Hungi lưu tài khoản và tiến độ học trên máy chủ của chúng tôi, có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và bản miễn phí có quảng cáo; mục Hungi bên dưới ghi rõ từng thứ. xEdge chạy AI ngay trên điện thoại và giữ cuộc trò chuyện, tài liệu của bạn ở đó.",
     sections: [
       {
         id: "scope",
@@ -413,6 +426,31 @@ export const vi: Content = {
         ],
       },
       {
+        id: "xedge",
+        title: "xEdge (iOS, Android)",
+        blocks: [
+          "xEdge chạy mô hình AI ngay trên điện thoại của bạn. xDev không có máy chủ cho xEdge và không nhận dữ liệu nào của bạn.",
+          {
+            list: [
+              "**Chỉ nằm trên điện thoại:** cuộc trò chuyện, câu hỏi bằng giọng nói, ảnh, tài liệu và email bạn thêm, ghi chú, việc cần làm, nhắc việc, và sự kiện lịch mà ứng dụng đọc hoặc thêm. Xoá cuộc trò chuyện, tài liệu hoặc xoá ứng dụng là xoá chúng.",
+              "**Quyền truy cập** chỉ được xin khi bạn dùng tính năng tương ứng: micro, camera và ảnh, lịch, nhận dạng giọng nói (trên máy) và thông báo.",
+            ],
+          },
+          "xEdge chỉ kết nối mạng trong các trường hợp sau:",
+          {
+            list: [
+              "**Tải mô hình:** tệp mô hình từ Hugging Face. Không gửi dữ liệu nào của bạn.",
+              "**Nguồn đám mây, tắt cho tới khi bạn kết nối:** Google Drive và Gmail, Microsoft 365 (OneDrive, Outlook) và Dropbox, chỉ với quyền đọc. Ứng dụng đăng nhập tài khoản của bạn bằng OAuth, liệt kê tệp hoặc thư và tải những cái bạn chọn thẳng về điện thoại. Mã đăng nhập nằm trong bộ nhớ của ứng dụng trên điện thoại và không bao giờ gửi cho chúng tôi.",
+              "**Agent Skills:** đọc tệp SKILL.md công khai trên GitHub.",
+              "**Tìm kiếm web qua MCP, tắt cho tới khi bạn bật:** nội dung agent gửi cho tool, ví dụ câu tìm kiếm, được gửi tới máy chủ bạn đã bật (ví dụ Exa), theo chính sách của nhà cung cấp đó.",
+            ],
+          },
+          "**Dữ liệu người dùng Google.** xEdge chỉ dùng dữ liệu từ Google API để hiện tệp và thư của bạn và trả lời câu hỏi của bạn trên điện thoại. Ứng dụng không dùng dữ liệu này cho quảng cáo, không bán hay chuyển cho bên khác, và không dùng để huấn luyện mô hình AI. Việc xEdge sử dụng và chuyển thông tin nhận từ Google API tuân thủ [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), bao gồm các yêu cầu Limited Use.",
+          "**Không quảng cáo, không analytics.** xEdge không có quảng cáo, mã định danh quảng cáo hay thống kê sử dụng.",
+          "**Báo lỗi (chỉ Android).** Nếu bạn bật Cài đặt → Gửi báo cáo lỗi ẩn danh, Firebase Crashlytics (Google) nhận thông tin kỹ thuật về sự cố và về máy, không bao giờ kèm cuộc trò chuyện, ghi chú hay ảnh. Mặc định tắt. Bản Android cũng tải cấu hình từ Firebase Remote Config, tối đa 12 giờ một lần. Bản iPhone không dùng cả hai.",
+        ],
+      },
+      {
         id: "websites",
         title: "Trang web này",
         blocks: [
@@ -436,7 +474,7 @@ export const vi: Content = {
       {
         id: "children",
         title: "Trẻ em",
-        blocks: ["Các ứng dụng của chúng tôi dành cho người lớn: công cụ cho lập trình viên và Hungi. Chúng không hướng tới trẻ em, và chúng tôi không cố ý thu thập dữ liệu của trẻ em dưới 13 tuổi."],
+        blocks: ["Các ứng dụng của chúng tôi dành cho người lớn: công cụ cho lập trình viên, Hungi và xEdge. Chúng không hướng tới trẻ em, và chúng tôi không cố ý thu thập dữ liệu của trẻ em dưới 13 tuổi."],
       },
       {
         id: "changes",
@@ -462,6 +500,7 @@ export const vi: Content = {
           {
             list: [
               "Hungi: [duy@xdev.asia](mailto:duy@xdev.asia). Xoá tài khoản: xem [Xoá tài khoản Hungi](/vi/delete-account/).",
+              "xEdge: [duy@xdev.asia](mailto:duy@xdev.asia?subject=xEdge). Cuộc trò chuyện và tài liệu nằm trên điện thoại của bạn: xoá trong ứng dụng, hoặc xoá ứng dụng để xoá hết.",
               "xDev UI: [mở issue](https://github.com/xdev-asia/xdev-ui/issues)",
               "Tài khoản hoặc dữ liệu của bạn: [duy@xdev.asia](mailto:duy@xdev.asia)",
             ],
