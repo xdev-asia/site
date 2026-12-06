@@ -345,6 +345,16 @@ html:not([data-js]) .xs-theme { display: none; }
 @media (min-width: 640px) { .xs-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .xs-skills { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
+/* numbered steps (xEdge Android test): the number is a counter, the step a card */
+.xs-steps { display: grid; gap: var(--x-space-4); counter-reset: step; }
+.xs-steps li { display: grid; gap: var(--x-space-2); align-content: start; padding: var(--x-space-6); background: var(--x-color-surface); border: 1px solid var(--x-color-line); border-radius: var(--x-radius-lg); counter-increment: step; }
+.xs-steps h3 { display: flex; align-items: center; gap: var(--x-space-3); font: var(--xs-type-h3); }
+.xs-steps h3::before { content: counter(step); display: inline-grid; place-items: center; inline-size: var(--x-space-8); block-size: var(--x-space-8); border-radius: 50%; border: 1px solid var(--x-color-line-strong); font: 600 0.9375rem / 1 var(--font-mono); flex: none; }
+.xs-steps p { color: var(--x-color-muted); }
+.xs-steps a { color: var(--x-color-ink); text-underline-offset: 3px; }
+@media (min-width: 640px) { .xs-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .xs-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
 .xs-feature { display: grid; gap: var(--x-space-8); align-items: center; }
 .xs-feature__text { display: grid; gap: var(--x-space-4); align-content: start; }
 .xs-feature__text .xs-checks { margin-block-start: var(--x-space-2); }

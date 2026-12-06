@@ -161,6 +161,8 @@ export interface XEdgeContent {
   optional: { title: string; body: string; items: Fact[] };
   privacy: { title: string; body: string; points: string[]; policy: string; support: string };
   plans: { title: string; body: string; plans: { name: string; kind: string; lines: string[] }[]; note: string };
+  /** How to join the Android closed test: numbered steps (links allowed in each `body`), then one note. */
+  android: { title: string; body: string; steps: { title: string; body: string }[]; note: string };
   requirements: { title: string; items: { term: string; value: string }[] };
   /** The last part: where to get the app, and the contact address (links allowed in `body`). */
   contact: { title: string; body: string };
