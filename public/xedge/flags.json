@@ -1,0 +1,8 @@
+{
+  "ads_enabled": true,
+  "ads_list_banner": true,
+  "ads_interstitial": true,
+  "ads_interstitial_min_gap_sec": 240,
+  "ads_interstitial_daily_cap": 6,
+  "ads_reward_offer_at": 2
+}
