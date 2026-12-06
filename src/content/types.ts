@@ -47,7 +47,7 @@ export interface Link {
   href: string;
 }
 
-/** The personal home page, in the tasteskill plan: hero, apps, work, personas, writing, close. */
+/** The home page: hero, apps (the centrepiece), work, personas, writing, close. */
 export interface HomeContent {
   /** The h1: who, and what he does. */
   title: string;
@@ -55,14 +55,15 @@ export interface HomeContent {
   lead: string;
   /** The quiet line under the buttons. */
   proof: string;
-  /** What the hero's app picture shows, for screen readers. */
-  artLabel: string;
   apps: {
     title: string;
     /** The grey second sentence of the heading. */
     more: string;
     /** One card per app: its name, a verb-and-object title and one or two sentences (links allowed). */
-    items: Record<"sayitok" | "ui" | "ml", { title: string; body: string; label: string }>;
+    /** `status`: where the app is available, in a few words. `cta`: the words of the link to its product page. */
+    items: Record<"xedge" | "sayitok" | "ui" | "ml", { title: string; body: string; label: string; status?: string; cta?: string }>;
+    /** The small heading over the developer tools, under the two product cards. */
+    toolsTitle: string;
   };
   work: {
     title: string;
@@ -127,9 +128,47 @@ export interface HungiContent {
   more: { title: string; body: string; privacy: string; terms: string; support: string; deleteAccount: string };
 }
 
+/** A short heading with one or two sentences under it. */
+export interface Fact {
+  title: string;
+  body: string;
+}
+
+/**
+ * The product page of xEdge (pages/XEdge.tsx). Store links live in content/stores.ts, picture files in the page.
+ * Every statement here comes from the app's repository and store listings; prices are never printed
+ * (they differ by store and region).
+ */
+export interface XEdgeContent {
+  /** The h1: the name and what the app is. */
+  name: string;
+  lead: string;
+  /** Three short facts under the lead. */
+  chips: string[];
+  heroAlt: string;
+  get: {
+    /** The label of the App Store link, once its address is known (content/stores.ts). */
+    ios: string;
+    /** The words shown without a link while the App Store address is not known. */
+    iosNoLink: string;
+    android: string;
+    /** One line under the buttons: the release state on each store. */
+    note: string;
+  };
+  local: { title: string; body: string; items: Fact[] };
+  screens: { title: string; note: string; items: { key: "chat" | "notebook" | "settings"; caption: string; alt: string }[] };
+  tools: { title: string; body: string; items: Fact[] };
+  optional: { title: string; body: string; items: Fact[] };
+  privacy: { title: string; body: string; points: string[]; policy: string; support: string };
+  plans: { title: string; body: string; plans: { name: string; kind: string; lines: string[] }[]; note: string };
+  requirements: { title: string; items: { term: string; value: string }[] };
+  /** The last part: where to get the app, and the contact address (links allowed in `body`). */
+  contact: { title: string; body: string };
+}
+
 export interface Content {
-  /** `image`: a page's own share picture (1200 x 750, a path on this site); the others share the site's. */
-  meta: Record<"home" | "brand" | "terms" | "privacy" | "support" | "delete-account" | "hungi" | "notFound", { title: string; description: string; image?: string }>;
+  /** `image`: a page's own share picture (a path on this site; 1200 x 750 unless `imageSize` says otherwise); the others share the site's. */
+  meta: Record<"home" | "apps" | "xedge" | "brand" | "terms" | "privacy" | "support" | "delete-account" | "hungi" | "notFound", { title: string; description: string; image?: string; imageSize?: [number, number] }>;
   nav: {
     skip: string;
     menu: string;
@@ -149,11 +188,19 @@ export interface Content {
     otherLang: string;
     /** The main action, word for word in the nav, the hero and the close. */
     email: string;
-    /** The hero's second action. */
+    /** The hero's main action, to the apps. */
     seeApps: string;
+    home: string;
+    /** The button that flips the light and dark themes. */
+    theme: string;
+    /** Accessible name of the footer's link columns. */
+    footer: string;
   };
   home: HomeContent;
   brand: BrandContent;
+  /** The apps index: every product on one page. */
+  apps: { title: string; lede: string };
+  xedge: XEdgeContent;
   hungi: HungiContent;
   terms: Doc;
   privacy: Doc;

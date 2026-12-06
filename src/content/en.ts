@@ -1,10 +1,17 @@
 import type { Content } from "./types";
 
-const UPDATED = "Effective 5 December 2026";
+const UPDATED = "Effective 6 December 2026";
 
 export const en: Content = {
   meta: {
-    home: { title: "Duy Tran: solution architect and app builder", description: "Duy Tran designs healthcare and insurance platforms and, through xDev, builds AI tools such as Hungi, a language learning assistant." },
+    home: { title: "Duy Tran: solution architect and app builder", description: "Duy Tran designs healthcare and insurance platforms and, through xDev, builds apps such as xEdge, an AI assistant that runs on the device, and Hungi, a language learning assistant." },
+    apps: { title: "Apps · xDev", description: "The apps and developer tools from xDev: xEdge, Hungi, xDev UI and ML nhìn là hiểu." },
+    xedge: {
+      title: "xEdge: an AI assistant that runs on your device · xDev",
+      description: "xEdge runs Google's Gemma 4 model on your phone: chat, questions about your documents and photos, voice transcription. Works offline after a one-time model download. No account needed.",
+      image: "/assets/apps/xedge/share.jpg",
+      imageSize: [1024, 500],
+    },
     terms: { title: "Terms of Use · xDev", description: "The terms that apply to every xDev app, website and service." },
     privacy: { title: "Privacy Policy · xDev", description: "What each xDev app, website and service does with your data." },
     support: { title: "Support · xDev", description: "How to get help with an xDev app." },
@@ -35,18 +42,30 @@ export const en: Content = {
     otherLang: "Tiếng Việt",
     email: "Email Duy",
     seeApps: "See the apps",
+    home: "xDev home",
+    theme: "Switch between light and dark theme",
+    footer: "Site",
   },
   home: {
     title: "Duy Tran, solution architect and app builder",
     lead: "10+ years building software products. I design healthcare and insurance platforms, and through xDev I build AI tools and apps and teach.",
     proof: "Building Hungi, a language learning assistant for iOS and Android.",
-    artLabel: "Hungi on a phone: Hungi the puppy hears a sentence, scores it 92 and colours each word, with a proficiency test result of 455 out of 600, level B2.",
     apps: {
       title: "Apps from xDev.",
       more: "For learners and for developers.",
+      toolsTitle: "For developers",
       items: {
+        xedge: {
+          label: "xEdge",
+          title: "xEdge runs an AI assistant on your phone",
+          body: "Chat, ask about your documents and photos, and transcribe voice recordings with Google's Gemma 4 model, on the device. It works offline after a one-time model download and needs no account.",
+          status: "On the App Store · Android in closed testing",
+          cta: "See xEdge",
+        },
         sayitok: {
           label: "Hungi",
+          status: "Coming soon",
+          cta: "See Hungi",
           title: "Hungi teaches you to speak, listen, read and write",
           body: "A language learning assistant for Vietnamese learners: Hungi the puppy hears each sentence you say and scores it at once. Every lesson goes speak, listen, read, write. English from zero to C2, and the first Japanese lessons. Not in the stores yet.",
         },
@@ -95,6 +114,101 @@ export const en: Content = {
     close: {
       title: "Partnerships, architecture advice and app feedback",
       line: "Write in English or Vietnamese to duy@xdev.asia.",
+    },
+  },
+
+  apps: {
+    title: "Apps from xDev",
+    lede: "Two apps for your phone, and two open-source projects for developers.",
+  },
+
+  xedge: {
+    name: "xEdge, an AI assistant that runs on your device",
+    lead: "Chat, ask questions about your documents and photos, and transcribe voice recordings. Google's Gemma 4 model does the work on your phone, so xEdge keeps working without an Internet connection.",
+    chips: ["Runs on the device", "Offline after one download", "No account needed"],
+    heroAlt: "The xEdge chat screen in Vietnamese: a glowing orb, the question \"What do you need today?\", the line \"Every answer is made on your device, no Internet needed\", and four example requests.",
+    get: {
+      ios: "Download on the App Store",
+      iosNoLink: "On the App Store — search xEdge",
+      android: "Join the Android test",
+      note: "xEdge is on the App Store for iPhone and iPad. The Android version is in closed testing on Google Play.",
+    },
+    local: {
+      title: "The model runs on your phone.",
+      body: "xEdge runs Google's Gemma 4 model (Apache-2.0 licence) through LiteRT-LM. You download the model once, about 2.6 GB over Wi-Fi. After that, these four work offline.",
+      items: [
+        { title: "Chat", body: "Ask a question and the answer is written on your device." },
+        { title: "Documents", body: "Add a PDF, Word or TXT file and ask questions about it." },
+        { title: "Photos", body: "Ask a question about a photo." },
+        { title: "Voice", body: "Turn a voice recording into text, on the device." },
+      ],
+    },
+    screens: {
+      title: "Inside the app.",
+      note: "Real screenshots of the app, in its dark theme and Vietnamese interface.",
+      items: [
+        { key: "chat", caption: "Chat with the model on your device.", alt: "The chat screen: the Gemma 4 E2B model is selected, with example requests such as writing a leave email, adding a task and a percentage sum, and buttons for 15 tools and for documents." },
+        { key: "notebook", caption: "The notebook keeps tasks, reminders and notes.", alt: "The notebook screen: two tasks to do, an empty reminders list and an empty notes list, each with an example of what to say." },
+        { key: "settings", caption: "Settings for the model, language and theme.", alt: "The settings screen: the model Gemma 4 E2B, the context window (automatic, 4K, 8K, 16K), language (Vietnamese or English), theme (dark, light, system) and reading answers aloud." },
+      ],
+    },
+    tools: {
+      title: "Tools around the assistant.",
+      body: "The assistant can do more than answer. Each of these is a part of the app.",
+      items: [
+        { title: "Agent tools", body: "Tasks, notes, reminders, calendar, calculator and device status, used by the assistant when you ask." },
+        { title: "Reports", body: "Reports written from the documents you choose." },
+        { title: "Charts in chat", body: "Bar, line and pie charts, drawn in the conversation." },
+        { title: "Image creation", body: "Images made on the device." },
+        { title: "Interpreter", body: "Vietnamese–English, with the translation read aloud." },
+        { title: "Image editing", body: "Describe the change, and xEdge edits the image." },
+        { title: "Prompt lab", body: "A place to try prompts." },
+        { title: "Model benchmark", body: "Measure a model on your own device." },
+        { title: "ML Lab", body: "Try a .tflite model." },
+      ],
+    },
+    optional: {
+      title: "Connections you turn on yourself.",
+      body: "Each of these is optional and uses your own account or server.",
+      items: [
+        { title: "Agent Skills", body: "SKILL.md files from GitHub, used as context for the prompt." },
+        { title: "Web search", body: "Search the web through an MCP server (Exa)." },
+        { title: "Cloud sources", body: "Read-only access to your own Google Drive, Gmail, OneDrive, Outlook or Dropbox account." },
+        { title: "Cloud models", body: "Connect your own OpenAI-compatible server with its URL and API key. A banner shows when messages leave the device." },
+      ],
+    },
+    privacy: {
+      title: "Private by design.",
+      body: "Chat, document questions, photos and voice transcription run locally with the model on your device.",
+      points: [
+        "No account needed.",
+        "Web search, cloud sources and cloud models are optional. A banner shows when messages leave the device for a cloud model.",
+        "The free plan shows ads. Plus and Pro have none.",
+      ],
+      policy: "Privacy Policy for xEdge",
+      support: "Support",
+    },
+    plans: {
+      title: "Free, Plus and Pro.",
+      body: "Chat and on-device models are unlimited on the free plan.",
+      plans: [
+        { name: "Free", kind: "Every feature", lines: ["One banner ad on Home", "10 web searches a day", "5 images a day", "3 reports a day"] },
+        { name: "Plus", kind: "One-time purchase", lines: ["No ads", "Higher limits"] },
+        { name: "Pro", kind: "Monthly, yearly or lifetime", lines: ["No ads", "The highest limits"] },
+      ],
+      note: "Prices vary by store and region, so they are not listed here. The store shows the price before you buy.",
+    },
+    requirements: {
+      title: "What you need.",
+      items: [
+        { term: "iPhone and iPad", value: "iOS 17 or later. iPhone 15 Pro or later, iPad with M1 or later, or iPad mini (A17 Pro)." },
+        { term: "Android", value: "Android 8 or later (arm64), with enough RAM for the model." },
+        { term: "Model download", value: "About 2.6 GB, once, over Wi-Fi." },
+      ],
+    },
+    contact: {
+      title: "Get xEdge.",
+      body: "Questions and feedback: [asia.xdev@gmail.com](mailto:asia.xdev@gmail.com?subject=xEdge).",
     },
   },
 
@@ -361,7 +475,7 @@ export const en: Content = {
     title: "Privacy Policy",
     stamp: `All xDev apps, websites and services · ${UPDATED}`,
     summary:
-      "We do not sell data. Our developer tools work on your device, with no advertising and no analytics. Hungi stores your account and learning progress on our server, uses Firebase statistics and crash reports (you can turn them off in the app), and its free version has ads; the Hungi section below lists each one. xEdge runs its AI on your phone and keeps your chats and documents there.",
+      "We do not sell data. Our developer tools work on your device, with no advertising and no analytics. Hungi stores your account and learning progress on our server, uses Firebase statistics and crash reports (you can turn them off in the app), and its free version has ads; the Hungi section below lists each one. xEdge runs its AI on your phone and keeps your chats and documents there; its free plan has ads.",
     sections: [
       {
         id: "scope",
@@ -378,7 +492,7 @@ export const en: Content = {
           {
             list: [
               "We do not sell or rent personal data.",
-              "No advertising, advertising identifiers or analytics, except in Hungi (see its section).",
+              "No advertising, advertising identifiers or analytics, except in Hungi and, for ads on its free plan, xEdge (see their sections).",
               "Your files and code are processed on your device. We do not receive them.",
             ],
           },
@@ -444,10 +558,13 @@ export const en: Content = {
               "**Agent Skills:** reads public SKILL.md files from GitHub.",
               "**Web search with MCP, off until you turn it on:** what the agent sends to the tool, such as a search query, goes to the server you turned on (for example Exa), under that provider's policy.",
               "**Read web pages, off until you turn it on:** when the agent reads a link you give it (a web page or an RSS feed), xEdge downloads that page straight from its website. The site sees the request and your IP address, as with any browser; xEdge sends no account or other personal data with it.",
+              "**Ads, on the free plan only:** the free plan shows one banner ad on Home and rewarded ads that you choose to watch, from Google AdMob. To show ads, limit how often they appear and prevent fraud, AdMob receives device identifiers (such as the advertising ID), an approximate location from your IP address and your interactions with ads, under [Google's policy](https://policies.google.com/technologies/partner-sites). Ads are personalised only if you allow it: in the tracking prompt on iPhone (change it in Settings → Privacy & Security → Tracking) and, where the law requires one, in Google's consent message; otherwise xEdge asks for non-personalised ads. Your chats, documents and photos are never used for advertising. On the Plus and Pro plans xEdge loads no ads and does not start the ad software.",
+              "**Purchases:** Plus and Pro are bought through the App Store or Google Play. Apple or Google handles the payment under its own policy. xEdge checks your purchases with the store on your phone to unlock the plan; xDev receives no payment details and keeps no record of your purchases.",
+              "**Cloud models, off until you add one:** you can add your own OpenAI-compatible server by entering its URL and API key. While you chat with a model on that server, your messages are sent to that server, under its operator's policy, and a banner in the app says so. The API key stays in the app's storage on the phone and is sent only to that server. xEdge comes with no cloud model and no key.",
             ],
           },
           "**Google user data.** xEdge uses data from Google APIs only to show you your files and emails and to answer your questions on your phone. It does not use this data for ads, does not sell it or pass it to others, and does not use it to train AI models. xEdge's use and transfer of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.",
-          "**No ads, no analytics.** xEdge has no ads, advertising identifiers or usage analytics.",
+          "**No usage analytics.** xEdge has no usage analytics. Advertising identifiers are used only for the ads on the free plan, described above.",
           "**Crash reports (Android only).** If you turn on Settings → Send anonymous crash reports, Firebase Crashlytics (Google) receives technical details of a crash and of the device, never your chats, notes or photos. It is off by default. The Android app also downloads its settings from Firebase Remote Config, at most every 12 hours. The iPhone app uses neither.",
         ],
       },

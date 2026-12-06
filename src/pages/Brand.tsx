@@ -1,5 +1,7 @@
+import { Container } from "@xdev-asia/ui";
 import type { BrandContent, Content } from "../content/types";
 import { Inline } from "../Rich";
+import { Section } from "../ui";
 
 /** The logo v12 files, copied from xdev-ui `assets/brand`. */
 const DIR = "/assets/brand";
@@ -28,124 +30,107 @@ const COLOURS: { key: keyof BrandContent["colours"]; paint: string; values: stri
   { key: "core", paint: "linear-gradient(180deg, #ffffff, #ffe2cc)", values: "#ffffff → #ffe2cc" },
 ];
 
-/** The brand page: the logo files, the system marks, colours, type and rules, in the page's one system. */
+/**
+ * The brand page: the logo files, the system marks, colours, type and rules. The marks stand on fixed dark or
+ * light stages (the files are made for one ground each), so they read the same in both themes.
+ */
 export function Brand({ c }: { c: Content }) {
   const b = c.brand;
   return (
     <>
-      <section className="section brand-intro" aria-labelledby="brand-h">
-        <div className="wrap">
-          <div className="grid">
-            <div className="span-7 stack-4">
-              <h1 id="brand-h">{b.title}</h1>
-              <p className="t-lead measure">{b.lede}</p>
-            </div>
-            <div className="span-4 start-9 brand-stage" data-tone="dark">
-              <img src={`${DIR}/xdev-icon.svg`} alt="" width={168} height={168} />
-            </div>
+      <section className="xs-section xs-page-top" aria-labelledby="brand-h">
+        <Container className="xs-brand-intro">
+          <header className="xs-head">
+            <h1 id="brand-h">{b.title}</h1>
+            <p className="xs-lede">{b.lede}</p>
+          </header>
+          <div className="xs-stage" data-tone="dark">
+            <img src={`${DIR}/xdev-icon.svg`} alt="" width={168} height={168} />
           </div>
-        </div>
+        </Container>
       </section>
 
-      <section className="section" aria-labelledby="logo">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="logo">{b.logoTitle}</h2>
-          </div>
-          <ul className="grid brand-versions">
-            {VERSIONS.map((v) => (
-              <li key={v.key} className="card m-nolift brand-version">
-                <div className="brand-stage" data-tone={v.ground}>
-                  <img src={`${DIR}/${v.file}`} alt="" width={v.size} height={v.size} />
-                </div>
-                <h3 className="t-card">{b.versions[v.key].name}</h3>
-                <p>{b.versions[v.key].body}</p>
+      <Section id="logo" title={b.logoTitle} tone="panel">
+        <ul className="xs-cards">
+          {VERSIONS.map((v) => (
+            <li key={v.key} className="xs-card">
+              <div className="xs-stage" data-tone={v.ground}>
+                <img src={`${DIR}/${v.file}`} alt="" width={v.size} height={v.size} loading="lazy" />
+              </div>
+              <h3>{b.versions[v.key].name}</h3>
+              <p>{b.versions[v.key].body}</p>
+              <p>
+                <a className="xs-link" href={`${DIR}/${v.file}`} download>
+                  {b.download} · <span className="xs-mono">{v.file}</span>
+                </a>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="systems" title={b.systemsTitle} lede={b.systemsIntro}>
+        <div className="xs-tools">
+          {SYSTEMS.map((s) => (
+            <article key={s.key} className="xs-tool">
+              <img src={`${DIR}/${s.file}`} alt="" width={64} height={64} loading="lazy" />
+              <div>
+                <h3 translate="no">{s.name}</h3>
+                <p>{b.systems[s.key].body}</p>
+                <p className="xs-muted">{b.systems[s.key].shape}</p>
                 <p>
-                  <a className="link" href={`${DIR}/${v.file}`} download>
-                    {b.download} · {v.file}
+                  <a className="xs-link" href={`${DIR}/${s.file}`} download>
+                    {b.download}
                   </a>
                 </p>
-              </li>
-            ))}
-          </ul>
+              </div>
+            </article>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="section" aria-labelledby="systems">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="systems">{b.systemsTitle}</h2>
-            <p>{b.systemsIntro}</p>
-          </div>
-          <div className="grid">
-            {SYSTEMS.map((s) => (
-              <article key={s.key} className="card m-nolift span-6 brand-system">
-                <img src={`${DIR}/${s.file}`} alt="" width={64} height={64} />
-                <div className="stack-2">
-                  <h3 className="t-card">{s.name}</h3>
-                  <p>{b.systems[s.key].body}</p>
-                  <p className="muted">{b.systems[s.key].shape}</p>
-                  <p>
-                    <a className="link" href={`${DIR}/${s.file}`} download>
-                      {b.download}
-                    </a>
-                  </p>
-                </div>
-              </article>
+      <Section id="colour" title={b.colourTitle} tone="panel">
+        <ul className="xs-swatches">
+          {COLOURS.map((col) => (
+            <li key={col.key}>
+              <div className="xs-swatch" style={{ background: col.paint }} />
+              <h3>{b.colours[col.key].name}</h3>
+              <code className="xs-mono">{col.values}</code>
+              <p>{b.colours[col.key].use}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <section className="xs-section" aria-label={`${b.typeTitle}, ${b.rulesTitle}, ${b.filesTitle}`}>
+        <Container className="xs-notes3">
+          <div>
+            <h2 id="type">{b.typeTitle}</h2>
+            {b.type.map((p, i) => (
+              <p key={i}>
+                <Inline text={p} />
+              </p>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="colour">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="colour">{b.colourTitle}</h2>
-          </div>
-          <ul className="grid brand-swatches">
-            {COLOURS.map((col) => (
-              <li key={col.key} className="span-4 brand-swatch">
-                <div className="brand-chip" style={{ background: col.paint }} />
-                <h3 className="t-card">{b.colours[col.key].name}</h3>
-                <code className="mono">{col.values}</code>
-                <p>{b.colours[col.key].use}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="type">
-        <div className="wrap">
-          <div className="grid brand-notes">
-            <div className="span-4 stack-4">
-              <h2 id="type">{b.typeTitle}</h2>
-              {b.type.map((p, i) => (
-                <p key={i}>
-                  <Inline text={p} />
-                </p>
+          <div>
+            <h2 id="rules">{b.rulesTitle}</h2>
+            <ul>
+              {b.rules.map((r, i) => (
+                <li key={i}>
+                  <Inline text={r} />
+                </li>
               ))}
-            </div>
-            <div className="span-4 stack-4">
-              <h2 id="rules">{b.rulesTitle}</h2>
-              <ul className="brand-list">
-                {b.rules.map((r, i) => (
-                  <li key={i}>
-                    <Inline text={r} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="span-4 stack-4">
-              <h2 id="files">{b.filesTitle}</h2>
-              {b.files.map((p, i) => (
-                <p key={i}>
-                  <Inline text={p} />
-                </p>
-              ))}
-            </div>
+            </ul>
           </div>
-        </div>
+          <div>
+            <h2 id="files">{b.filesTitle}</h2>
+            {b.files.map((p, i) => (
+              <p key={i}>
+                <Inline text={p} />
+              </p>
+            ))}
+          </div>
+        </Container>
       </section>
     </>
   );

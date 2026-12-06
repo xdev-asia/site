@@ -1,20 +1,9 @@
+import { BrandMark, Button, Container, Icon } from "@xdev-asia/ui";
 import type { ReactNode } from "react";
 import type { Content } from "./content/types";
 import { hrefFor, type Lang, type PageName } from "./routes";
 
-/** The xDev logo v12 (the client's own SVG), the name beside it in the display face. */
-const LOGO = "/assets/brand/xdev-mark-tile.svg";
 export const MAIL = "mailto:duy@xdev.asia";
-
-/** The drawn arrow of the primary button (motion.md): its last child. */
-export function Arrow() {
-  return (
-    <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-      <path className="m-arrow__stem" d="M1 6h8" />
-      <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-    </svg>
-  );
-}
 
 interface FrameProps {
   c: Content;
@@ -24,88 +13,105 @@ interface FrameProps {
   children: ReactNode;
 }
 
+/** Which nav word is the current place: a product page lights up "Apps". */
+const SECTION: Partial<Record<PageName, "apps" | "brand" | "support">> = {
+  apps: "apps",
+  xedge: "apps",
+  hungi: "apps",
+  brand: "brand",
+  support: "support",
+  "delete-account": "support",
+};
+
 /**
- * Every page: the fixed bar (nav-centre), main, and footer.closing (close-word, footer-dark).
- * On the home page the nav words go to its sections; elsewhere to the same sections on the home page.
+ * Every page: the bar (brand, one row of nav words, language, theme), main, the contact band and the footer.
+ * The bar is the page's own surface (xdev-ui owner's notes): no band, a hairline only once the page scrolls.
+ * Below 768px the nav words move into a <details> menu, which needs no script to open.
  */
 export function Frame({ c, lang, page, children }: FrameProps) {
   const home = hrefFor("home", lang);
-  const onHome = page === "home";
-  const sec = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
+  const sec = (id: string) => `${home}#${id}`;
   const other: Lang = lang === "en" ? "vi" : "en";
-  const words: { id: string; label: string }[] = [
-    { id: "apps", label: c.nav.apps },
-    { id: "work", label: c.nav.work },
-    { id: "personas", label: c.nav.personas },
-    { id: "writing", label: c.nav.writing },
+  const current = page ? SECTION[page] : undefined;
+  const words: { key: string; href: string; label: string }[] = [
+    { key: "apps", href: hrefFor("apps", lang), label: c.nav.apps },
+    { key: "work", href: sec("work"), label: c.nav.work },
+    { key: "writing", href: sec("writing"), label: c.nav.writing },
+    { key: "brand", href: hrefFor("brand", lang), label: c.nav.brand },
+    { key: "support", href: hrefFor("support", lang), label: c.nav.support },
   ];
-  const logo = (lazy: boolean) => (
-    <a className="nav__logo" href={onHome ? "#top" : home}>
-      <img src={LOGO} alt="" width={24} height={24} loading={lazy ? "lazy" : undefined} />
-      xDev
-    </a>
-  );
+  const links = (className: string) =>
+    words.map((w) => (
+      <a key={w.key} className={className} href={w.href} aria-current={w.key === current ? "page" : undefined}>
+        {w.label}
+      </a>
+    ));
   return (
     <>
-      <header className="nav nav--centre">
-        <div className="wrap nav__bar">
-          <a className="skip-link" href="#top">
-            {c.nav.skip}
+      <a className="xs-skip" href="#top">
+        {c.nav.skip}
+      </a>
+      <header className="xs-header">
+        <Container className="xs-bar">
+          <a className="xs-brand" href={home} aria-label={c.nav.home} translate="no">
+            <BrandMark variant="lockup" size={28} />
           </a>
-          {logo(false)}
-          <nav className="nav__links" aria-label={c.nav.main}>
-            {words.map((w) => (
-              <div key={w.id} className="nav__item">
-                <a className="nav__link" href={sec(w.id)}>
-                  {w.label}
-                </a>
-              </div>
-            ))}
+          <nav className="xs-nav" aria-label={c.nav.main}>
+            {links("xs-nav__link")}
           </nav>
-          <div className="nav__actions">
-            <a className="nav__link" href={hrefFor(page ?? "home", other)} hrefLang={other} lang={other}>
-              {c.nav.otherLang}
+          <div className="xs-actions">
+            <a className="xs-lang" href={hrefFor(page ?? "home", other)} hrefLang={other} lang={other}>
+              <Icon name="globe" size={18} />
+              <span>{c.nav.otherLang}</span>
             </a>
-            <a className="btn btn--primary" href={MAIL}>
-              {c.nav.email}
-            </a>
+            <button className="xs-theme" type="button" data-theme-toggle aria-label={c.nav.theme} title={c.nav.theme}>
+              <Icon name="sun" size={18} className="xs-theme__sun" />
+              <Icon name="moon" size={18} className="xs-theme__moon" />
+            </button>
+            <details className="xs-menu" data-menu>
+              <summary aria-label={c.nav.menu}>
+                <Icon name="menu" size={20} className="xs-menu__open" />
+                <Icon name="close" size={20} className="xs-menu__close" />
+              </summary>
+              <nav className="xs-menu__panel" aria-label={c.nav.menu}>
+                {links("xs-menu__link")}
+              </nav>
+            </details>
           </div>
-          <button className="nav__toggle" type="button" aria-expanded="false" aria-label={c.nav.menu}>
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-              <path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-          </button>
-        </div>
+        </Container>
       </header>
 
-      <main id="top">{children}</main>
+      <main id="top" tabIndex={-1}>
+        {children}
+      </main>
 
-      <footer className="footer closing footer--dark ground-inverse g2m" id="contact" aria-labelledby="close-h">
-        <div className="wrap">
-          <div className="closing__cta close--word">
-            <div className="section-head--split">
-              <div>
-                <h2 id="close-h">{c.home.close.title}</h2>
-                <p className="t-lead">{c.home.close.line}</p>
-              </div>
-              <a className="btn btn--primary" href={MAIL}>
-                {c.nav.email}
-                <Arrow />
-              </a>
+      <footer className="xs-footer">
+        <section className="xs-contact" id="contact" aria-labelledby="contact-h">
+          <Container className="xs-contact__in">
+            <div>
+              <h2 id="contact-h">{c.home.close.title}</h2>
+              <p>{c.home.close.line}</p>
             </div>
-            <p className="close__word" lang="vi" aria-hidden="true">
-              Trần Đức Duy
-            </p>
-          </div>
-          <div className="closing__links">
-            <div className="grid">
-              <div className="span-4 stack-4">
-                {logo(true)}
-                <p className="footer__lede">{c.footer.lede}</p>
-              </div>
-              <div className="span-2 start-7 footer__col">
+            <Button href={MAIL} variant="primary" icon="mail">
+              {c.nav.email}
+            </Button>
+          </Container>
+        </section>
+        <Container>
+          <div className="xs-footer__grid">
+            <div className="xs-footer__about">
+              <a className="xs-brand" href={home} aria-label={c.nav.home} translate="no">
+                <BrandMark variant="lockup" size={24} />
+              </a>
+              <p>{c.footer.lede}</p>
+            </div>
+            <nav className="xs-footer__cols" aria-label={c.nav.footer}>
+              <div>
                 <h3>{c.footer.appsTitle}</h3>
                 <ul>
+                  <li>
+                    <a href={hrefFor("xedge", lang)}>xEdge</a>
+                  </li>
                   <li>
                     <a href={hrefFor("hungi", lang)}>Hungi</a>
                   </li>
@@ -113,11 +119,13 @@ export function Frame({ c, lang, page, children }: FrameProps) {
                     <a href="https://ui.xdev.asia">xDev UI</a>
                   </li>
                   <li>
-                    <a href="https://github.com/tdduydev/ml-nhin-la-hieu">ML nhìn là hiểu</a>
+                    <a href="https://github.com/tdduydev/ml-nhin-la-hieu" lang="vi">
+                      ML nhìn là hiểu
+                    </a>
                   </li>
                 </ul>
               </div>
-              <div className="span-2 footer__col">
+              <div>
                 <h3>{c.footer.xdevTitle}</h3>
                 <ul>
                   <li>
@@ -129,11 +137,20 @@ export function Frame({ c, lang, page, children }: FrameProps) {
                   <li>
                     <a href={hrefFor("delete-account", lang)}>{c.nav.deleteAccount}</a>
                   </li>
+                  <li>
+                    <a href={hrefFor("privacy", lang)}>{c.nav.privacy}</a>
+                  </li>
+                  <li>
+                    <a href={hrefFor("terms", lang)}>{c.nav.terms}</a>
+                  </li>
                 </ul>
               </div>
-              <div className="span-2 footer__col">
+              <div>
                 <h3>{c.footer.contactTitle}</h3>
                 <ul>
+                  <li>
+                    <a href={MAIL}>duy@xdev.asia</a>
+                  </li>
                   <li>
                     <a href="https://github.com/tdduydev">GitHub</a>
                   </li>
@@ -145,16 +162,13 @@ export function Frame({ c, lang, page, children }: FrameProps) {
                   </li>
                 </ul>
               </div>
-            </div>
-            <div className="footer__legal">
-              <span>
-                © 2026 xDev &nbsp; <a href={hrefFor("privacy", lang)}>{c.nav.privacy}</a> &nbsp;{" "}
-                <a href={hrefFor("terms", lang)}>{c.nav.terms}</a>
-              </span>
-              <span>{c.footer.trademarks}</span>
-            </div>
+            </nav>
           </div>
-        </div>
+          <p className="xs-footer__legal">
+            <span>© 2026 xDev</span>
+            <span>{c.footer.trademarks}</span>
+          </p>
+        </Container>
       </footer>
     </>
   );
