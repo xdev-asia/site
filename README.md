@@ -12,6 +12,8 @@ The personal site of Trần Đức Duy (Duy Tran) and xDev: who he is, his perso
 | Delete Say It OK account | `/delete-account/` | `/vi/delete-account/` |
 | Apps (index) | `/apps/` | `/vi/apps/` |
 | xEdge (product page) | `/apps/xedge/` | `/vi/apps/xedge/` |
+| xEdge model (results of the fine-tuned model) | `/apps/xedge/model/` | `/vi/apps/xedge/model/` |
+| xEdge dataset browser | `/apps/xedge/model/dataset/` | `/vi/apps/xedge/model/dataset/` |
 | Hungi (product page) | `/app/hungi-ai/` | `/vi/app/hungi-ai/` |
 
 English is the default. Each language has its own URL, so a store listing can link to one language. Store listings

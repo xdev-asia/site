@@ -23,12 +23,16 @@ if (!document.querySelector("body > main")) {
 }
 
 /*
-  The page's only behaviour, on top of markup that works without it:
+  The pages' only behaviour, on top of markup that works without it (the dataset browser, below, is the exception):
   - the theme button flips dark and light and keeps the choice in this browser (localStorage, never sent);
   - the bar gets a hairline once the page has scrolled;
   - the phone menu (a <details>) closes on Escape and after a link in it is followed.
 */
 const root = document.documentElement;
+
+// The dataset browser is the one part that needs script; its code loads only on its own page.
+const dataset = document.querySelector<HTMLElement>("[data-dataset]");
+if (dataset) void import("./dataset").then(({ startDataset }) => startDataset(dataset));
 
 for (const button of document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]")) {
   button.addEventListener("click", () => {
