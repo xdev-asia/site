@@ -1,19 +1,18 @@
 export type Lang = "en" | "vi";
-export type PageName = "home" | "apps" | "xedge" | "xedge-model" | "xedge-dataset" | "hungi" | "brand" | "terms" | "privacy" | "support" | "delete-account";
+export type PageName = "home" | "apps" | "xedge" | "xedge-model" | "xedge-dataset" | "brand" | "terms" | "privacy" | "support" | "delete-account";
 
 export const LANGS: Lang[] = ["en", "vi"];
-export const PAGES: PageName[] = ["home", "apps", "xedge", "xedge-model", "xedge-dataset", "hungi", "brand", "terms", "privacy", "support", "delete-account"];
+export const PAGES: PageName[] = ["home", "apps", "xedge", "xedge-model", "xedge-dataset", "brand", "terms", "privacy", "support", "delete-account"];
 
-/**
- * The path of a page under its language, when it is not the page's own name. Hungi keeps its first address
- * ("app/hungi-ai", linked from its store listing); newer product pages live under the apps index ("apps/").
- */
+/** The path of a page under its language, when it is not the page's own name: product pages live under the apps index ("apps/"). */
 const PATHS: Partial<Record<PageName, string>> = {
-  hungi: "app/hungi-ai",
   xedge: "apps/xedge",
   "xedge-model": "apps/xedge/model",
   "xedge-dataset": "apps/xedge/model/dataset",
 };
+/** Hungi has its own site; its first address here (/app/hungi-ai/, linked from store listings) forwards there from public/. */
+export const HUNGI_SITE: Record<Lang, string> = { en: "https://hungiai.com/", vi: "https://hungiai.com/vi/" };
+
 const pathOf = (page: PageName): string => PATHS[page] ?? page;
 
 /** English lives at the root ("/terms/"), Vietnamese under "/vi/" ("/vi/terms/"). */

@@ -1,7 +1,7 @@
 import { BrandMark, Button, Container, Icon } from "@xdev-asia/ui";
 import type { ReactNode } from "react";
 import type { Content } from "./content/types";
-import { hrefFor, type Lang, type PageName } from "./routes";
+import { HUNGI_SITE, hrefFor, type Lang, type PageName } from "./routes";
 
 export const MAIL = "mailto:duy@xdev.asia";
 
@@ -19,7 +19,6 @@ const SECTION: Partial<Record<PageName, "apps" | "brand" | "support">> = {
   xedge: "apps",
   "xedge-model": "apps",
   "xedge-dataset": "apps",
-  hungi: "apps",
   brand: "brand",
   support: "support",
   "delete-account": "support",
@@ -115,7 +114,7 @@ export function Frame({ c, lang, page, children }: FrameProps) {
                     <a href={hrefFor("xedge", lang)}>xEdge</a>
                   </li>
                   <li>
-                    <a href={hrefFor("hungi", lang)}>Hungi</a>
+                    <a href={HUNGI_SITE[lang]}>Hungi</a>
                   </li>
                   <li>
                     <a href="https://ui.xdev.asia">xDev UI</a>

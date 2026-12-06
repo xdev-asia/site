@@ -1,12 +1,12 @@
 import { Badge } from "@xdev-asia/ui";
 import type { Content } from "../content/types";
 import { Inline } from "../Rich";
-import { hrefFor, type Lang } from "../routes";
+import { HUNGI_SITE, hrefFor, type Lang } from "../routes";
 import { More, Phone } from "../ui";
 
 /**
- * The apps, as on the home page and the apps index: xEdge and Hungi as two product cards that lead to their
- * pages, then the two open-source projects for developers as smaller cards with their own links in the text.
+ * The apps, as on the home page and the apps index: xEdge and Hungi as two product cards (xEdge leads to its
+ * page here, Hungi to its own site, hungiai.com), then the two open-source projects for developers as smaller cards with their own links in the text.
  * `level` is the heading level of a card's title, to fit the page outline (h3 under an h2, h2 under the h1).
  */
 export function AppCards({ c, lang, level }: { c: Content; lang: Lang; level: 2 | 3 }) {
@@ -53,14 +53,16 @@ export function AppCards({ c, lang, level }: { c: Content; lang: Lang; level: 2 
                 <Badge status="unchanged">{apps.sayitok.status}</Badge>
               </p>
             ) : null}
-            <More href={hrefFor("hungi", lang)}>{apps.sayitok.cta}</More>
+            <More href={HUNGI_SITE[lang]} external>
+              {apps.sayitok.cta}
+            </More>
           </div>
           <div className="xs-product__art xs-product__art--scene">
             <img
               src="/assets/hungi/page/hero-768.webp"
               srcSet="/assets/hungi/page/hero-768.webp 768w, /assets/hungi/page/hero-1536.webp 1536w"
               sizes="(min-width: 1024px) 40vw, 100vw"
-              alt={c.hungi.heroAlt}
+              alt={apps.sayitok.alt ?? ""}
               width={1536}
               height={1024}
               loading="lazy"

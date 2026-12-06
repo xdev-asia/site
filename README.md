@@ -14,7 +14,6 @@ The personal site of Trần Đức Duy (Duy Tran) and xDev: who he is, his perso
 | xEdge (product page) | `/apps/xedge/` | `/vi/apps/xedge/` |
 | xEdge model (results of the fine-tuned model) | `/apps/xedge/model/` | `/vi/apps/xedge/model/` |
 | xEdge dataset browser | `/apps/xedge/model/dataset/` | `/vi/apps/xedge/model/dataset/` |
-| Hungi (product page) | `/app/hungi-ai/` | `/vi/app/hungi-ai/` |
 
 English is the default. Each language has its own URL, so a store listing can link to one language. Store listings
 and verifications link to these addresses and to ids in them (`/vi/privacy/#xedge`): keep both.

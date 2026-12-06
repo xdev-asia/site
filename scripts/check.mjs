@@ -15,7 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 
 const LANGS = ["", "vi/"];
-const ROUTES = ["", "apps/", "apps/xedge/", "apps/xedge/model/", "apps/xedge/model/dataset/", "app/hungi-ai/", "brand/", "terms/", "privacy/", "support/", "delete-account/"];
+const ROUTES = ["", "apps/", "apps/xedge/", "apps/xedge/model/", "apps/xedge/model/dataset/", "brand/", "terms/", "privacy/", "support/", "delete-account/"];
 const LEGAL = ["terms/", "privacy/", "support/", "delete-account/"];
 const KEEP = ["CNAME", "google798cf88a2dfcdc11.html", "app-ads.txt", ".nojekyll", "404.html"];
 const ADS_LINES = ["google.com, pub-4477428104110157, DIRECT, f08c47fec0942fa0"];
