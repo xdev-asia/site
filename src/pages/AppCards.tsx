@@ -50,7 +50,7 @@ export function AppCards({ c, lang, level }: { c: Content; lang: Lang; level: 2 
             </p>
             {apps.sayitok.status ? (
               <p className="xs-product__status">
-                <Badge status="unchanged">{apps.sayitok.status}</Badge>
+                <Badge status="new">{apps.sayitok.status}</Badge>
               </p>
             ) : null}
             <More href={HUNGI_SITE[lang]} external>
