@@ -18,7 +18,7 @@ const LANGS = ["", "vi/"];
 const ROUTES = ["", "apps/", "apps/xedge/", "app/hungi-ai/", "brand/", "terms/", "privacy/", "support/", "delete-account/"];
 const LEGAL = ["terms/", "privacy/", "support/", "delete-account/"];
 const KEEP = ["CNAME", "google798cf88a2dfcdc11.html", "app-ads.txt", ".nojekyll", "404.html"];
-const ADS_LINES = ["google.com, pub-4477428104110157, DIRECT, f08c47fec0942fa0", "google.com, pub-4477428104110157, DIRECT, f08c47fec0fb1ad0"];
+const ADS_LINES = ["google.com, pub-4477428104110157, DIRECT, f08c47fec0942fa0"];
 /** Ids that store listings and other sites link to: they must stay. */
 const ANCHORS = { "privacy/": ["xedge", "sayitok"], "terms/": ["xedge", "sayitok", "sayitok-sources"] };
 

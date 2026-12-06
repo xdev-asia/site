@@ -346,7 +346,7 @@ export const vi: Content = {
         id: "paid",
         title: "Tính năng trả phí",
         blocks: [
-          "Các ứng dụng liệt kê trên trang này miễn phí, trừ gói Hungi Plus mô tả ở mục dưới. Nếu chúng tôi có gói hoặc giao dịch trả phí khác, bạn sẽ thấy giá và nội dung trước khi thanh toán, và điều khoản hiển thị tại thời điểm đó áp dụng cho giao dịch.",
+          "Các ứng dụng liệt kê trên trang này dùng miễn phí. Hai ứng dụng có gói trả phí tuỳ chọn, mô tả ở mục của chúng bên dưới: Hungi Plus, và xEdge Plus và Pro. Nếu chúng tôi có gói hoặc giao dịch trả phí khác, bạn sẽ thấy giá và nội dung trước khi thanh toán, và điều khoản hiển thị tại thời điểm đó áp dụng cho giao dịch.",
         ],
       },
       {
@@ -384,7 +384,9 @@ export const vi: Content = {
         id: "xedge",
         title: "xEdge",
         blocks: [
-          "xEdge là trợ lý AI chạy ngay trên điện thoại của xDev. Ứng dụng miễn phí, không quảng cáo và không cần tài khoản.",
+          "xEdge là trợ lý AI chạy ngay trên điện thoại của xDev. Ứng dụng dùng miễn phí và không cần tài khoản.",
+          "**Gói miễn phí.** Gói miễn phí dùng được mọi tính năng. Gói này có quảng cáo: một banner ở Trang chủ, và quảng cáo có thưởng mà bạn có thể chọn xem. Gói có hạn mức mỗi ngày cho tìm kiếm web, tạo ảnh và báo cáo; các hạn mức này có thể thay đổi.",
+          "**Plus và Pro.** Plus là gói mua một lần. Pro là gói đăng ký tự động gia hạn theo tháng hoặc theo năm, hoặc gói trọn đời mua một lần. Cả hai đều bỏ quảng cáo và nâng hạn mức mỗi ngày. Bạn mua qua App Store hoặc Google Play và thấy giá ở đó trước khi thanh toán. Việc tính tiền và hoàn tiền theo quy định của cửa hàng. Gói đăng ký tự gia hạn cho tới khi bạn huỷ trong phần cài đặt tài khoản cửa hàng của bạn.",
           "**Mô hình AI.** xEdge tải các mô hình AI mở (ví dụ Gemma của Google) từ Hugging Face và chạy chúng trên máy bạn. Mỗi mô hình giữ giấy phép riêng, ghi trong ứng dụng.",
           "**Nội dung do AI tạo.** Câu trả lời, bản tóm tắt, bản dịch, bản chép lời và ảnh đã sửa do AI tạo trên máy bạn. Chúng có thể sai, thiếu hoặc đã cũ. Hãy kiểm tra thông tin quan trọng. xEdge không phải lời khuyên chuyên môn, như y tế, pháp lý hay tài chính.",
           "**Việc bạn nhờ làm.** Khi bạn yêu cầu, agent có thể thêm ghi chú, việc cần làm, nhắc việc và sự kiện lịch. Mỗi câu trả lời hiện các bước agent đã làm để bạn kiểm tra.",

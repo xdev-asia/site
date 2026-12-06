@@ -346,7 +346,7 @@ export const en: Content = {
         id: "paid",
         title: "Paid features",
         blocks: [
-          "The apps listed on this site are free, except the Hungi Plus plan described below. If we offer another paid plan or purchase, you will see the price and what it includes before you pay, and the terms shown at that point apply to the purchase.",
+          "The apps listed on this site are free to use. Two have optional paid plans, described in their sections below: Hungi Plus, and xEdge Plus and Pro. If we offer another paid plan or purchase, you will see the price and what it includes before you pay, and the terms shown at that point apply to the purchase.",
         ],
       },
       {
@@ -384,7 +384,9 @@ export const en: Content = {
         id: "xedge",
         title: "xEdge",
         blocks: [
-          "xEdge is xDev's AI assistant that runs on your phone. It is free, has no ads and needs no account.",
+          "xEdge is xDev's AI assistant that runs on your phone. It is free to use and needs no account.",
+          "**Free plan.** The free plan includes every feature. It shows ads: one banner on Home, and rewarded ads that you can choose to watch. It has daily limits on web searches, image creation and reports; these limits may change.",
+          "**Plus and Pro.** Plus is a one-time purchase. Pro is an auto-renewing subscription, monthly or yearly, or a one-time lifetime purchase. Both remove the ads and raise the daily limits. You buy them through the App Store or Google Play, and you see the price there before you pay. Billing and refunds follow the store's rules. A subscription renews until you cancel it in your store account settings.",
           "**AI models.** xEdge downloads open AI models (such as Google's Gemma) from Hugging Face and runs them on your device. Each model keeps its own licence, named in the app.",
           "**Content made with AI.** Answers, summaries, translations, transcripts and edited photos are made by AI on your device. They can be wrong, incomplete or out of date. Check important information. xEdge is not professional advice, such as medical, legal or financial advice.",
           "**Actions you ask for.** When you ask, the agent can add notes, tasks, reminders and calendar events. Each answer shows the steps it took, so you can check them.",
