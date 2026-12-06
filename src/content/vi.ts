@@ -207,12 +207,12 @@ export const vi: Content = {
       title: "Thử bản Android.",
       body: "Bản Android đang thử nghiệm kín trên Google Play. Bạn cần một tài khoản Google và làm các bước dưới đây một lần.",
       steps: [
-        { title: "Gửi địa chỉ Gmail", body: "Gửi Gmail bạn dùng trên điện thoại Android tới [asia.xdev@gmail.com](mailto:asia.xdev@gmail.com?subject=xEdge%20Android). Chúng tôi thêm bạn vào danh sách thử nghiệm rồi trả lời email." },
-        { title: "Chấp nhận lời mời", body: "Đăng nhập đúng tài khoản đó, mở [trang thử nghiệm trên Google Play](https://play.google.com/apps/testing/asia.xdev.xedge) và chọn Trở thành người thử nghiệm." },
+        { title: "Tham gia nhóm Google", body: "Đăng nhập tài khoản Google bạn dùng trên điện thoại Android, mở [nhóm xEdge Testers](https://groups.google.com/g/xedge-testers) và chọn Tham gia nhóm. Bạn vào nhóm ngay, không cần chờ duyệt." },
+        { title: "Trở thành người thử nghiệm", body: "Vẫn tài khoản đó, mở [trang thử nghiệm trên Google Play](https://play.google.com/apps/testing/asia.xdev.xedge) và chọn Trở thành người thử nghiệm." },
         { title: "Cài từ Google Play", body: "Mở [xEdge trên Google Play](https://play.google.com/store/apps/details?id=asia.xdev.xedge) và chọn Cài đặt. Có thể mất vài giờ sau khi bạn tham gia thì ứng dụng mới hiện." },
-        { title: "Gửi góp ý", body: "Lỗi và góp ý xin gửi về email trên. Bản mới tự cập nhật qua Google Play như mọi ứng dụng." },
+        { title: "Gửi góp ý", body: "Lỗi và góp ý xin gửi về [asia.xdev@gmail.com](mailto:asia.xdev@gmail.com?subject=xEdge%20Android). Bản mới tự cập nhật qua Google Play như mọi ứng dụng." },
       ],
-      note: "Bạn rời thử nghiệm bất cứ lúc nào trên trang thử nghiệm đó.",
+      note: "Bạn rời thử nghiệm bất cứ lúc nào trên trang thử nghiệm đó, và rời nhóm trong Google Groups.",
     },
     requirements: {
       title: "Bạn cần gì.",
