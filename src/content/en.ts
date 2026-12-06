@@ -68,10 +68,10 @@ export const en: Content = {
         sayitok: {
           label: "Hungi",
           alt: "Morning at a small café by the sea in Phú Quốc: a woman in her fifties says an English sentence to her phone, and Hungi the puppy sits on the table with a paw behind his ear, listening.",
-          status: "Coming soon",
+          status: "On the App Store",
           cta: "See Hungi",
           title: "Hungi teaches you to speak, listen, read and write",
-          body: "A language learning assistant for Vietnamese learners: Hungi the puppy hears each sentence you say and scores it at once. Every lesson goes speak, listen, read, write. English from zero to C2, and the first Japanese lessons. Not in the stores yet.",
+          body: "A language learning assistant for Vietnamese learners: Hungi the puppy hears each sentence you say and scores it at once. Every lesson goes speak, listen, read, write. English from zero to C2, and the first Japanese lessons. Free on the App Store for iPhone and iPad; the Android version is in testing on Google Play.",
         },
         ui: {
           label: "xDev UI",

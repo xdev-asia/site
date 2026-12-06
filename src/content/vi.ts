@@ -68,10 +68,10 @@ export const vi: Content = {
         sayitok: {
           label: "Hungi",
           alt: "Buổi sáng ở một quán nhỏ bên biển Phú Quốc: một cô ngoài năm mươi tuổi nói một câu tiếng Anh vào điện thoại, chú cún Hungi ngồi trên bàn, đưa chân lên tai lắng nghe.",
-          status: "Sắp ra mắt",
+          status: "Đã có trên App Store",
           cta: "Xem Hungi",
           title: "Hungi dạy nghe, nói, đọc, viết",
-          body: "Trợ lý học ngôn ngữ cho người Việt: chú cún Hungi nghe từng câu bạn nói và chấm ngay. Mỗi bài đi một vòng nói, nghe, đọc, viết. Tiếng Anh từ con số 0 tới C2, tiếng Nhật có các bài đầu. Chưa có trên kho ứng dụng.",
+          body: "Trợ lý học ngôn ngữ cho người Việt: chú cún Hungi nghe từng câu bạn nói và chấm ngay. Mỗi bài đi một vòng nói, nghe, đọc, viết. Tiếng Anh từ con số 0 tới C2, tiếng Nhật có các bài đầu. Miễn phí trên App Store cho iPhone và iPad; bản Android đang thử nghiệm trên Google Play.",
         },
         ui: {
           label: "xDev UI",
