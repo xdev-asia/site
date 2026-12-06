@@ -157,7 +157,8 @@ export interface XEdgeContent {
   };
   local: { title: string; body: string; items: Fact[] };
   screens: { title: string; note: string; items: { key: "chat" | "notebook" | "settings"; caption: string; alt: string }[] };
-  tools: { title: string; body: string; items: Fact[] };
+  /** `model`: the words of the link to the page about the fine-tuned model. */
+  tools: { title: string; body: string; items: Fact[]; model: string };
   optional: { title: string; body: string; items: Fact[] };
   privacy: { title: string; body: string; points: string[]; policy: string; support: string };
   plans: { title: string; body: string; plans: { name: string; kind: string; lines: string[] }[]; note: string };
@@ -168,9 +169,72 @@ export interface XEdgeContent {
   contact: { title: string; body: string };
 }
 
+/**
+ * The page of the model fine-tuned for xEdge (pages/XEdgeModel.tsx) and its dataset browser (pages/XEdgeDataset.tsx).
+ * The figures and the sample conversations live in the pages; they come from eval/results in xdev-asia/xedge-model.
+ */
+export interface XEdgeModelContent {
+  kicker: string;
+  /** The h1. */
+  title: string;
+  lead: string;
+  chips: string[];
+  links: { model: string; dataset: string; code: string; browse: string };
+  results: {
+    title: string;
+    body: string;
+    /** Column headings: setup, right tool, right tool and arguments, time for the 61 requests. */
+    columns: [string, string, string, string];
+    /** The name of each setup, in the order of RESULTS in the page. */
+    setups: [string, string, string, string];
+    /** What the figures do not show. */
+    caveats: string[];
+  };
+  how: { title: string; body: string; items: Fact[] };
+  samples: { title: string; body: string };
+  limits: { title: string; body: string; points: string[] };
+  /** The dataset browser. `count`, `page` and `offered` hold {n} and {total}, filled in by src/dataset.ts. */
+  browser: {
+    title: string;
+    lead: string;
+    /** Shown in place of the browser when script is off. */
+    noscript: string;
+    back: string;
+    tabTrain: string;
+    tabTest: string;
+    search: string;
+    searchHint: string;
+    language: string;
+    all: string;
+    vietnamese: string;
+    english: string;
+    tool: string;
+    noTool: string;
+    loading: string;
+    error: string;
+    empty: string;
+    count: string;
+    page: string;
+    prev: string;
+    next: string;
+    toolCall: string;
+    result: string;
+    offered: string;
+    context: string;
+    testNote: string;
+    request: string;
+    expected: string;
+    total: string;
+    none: string;
+    or: string;
+    /** The short name of each setup over its column of the test table, in the order of `results.setups`. */
+    runs: [string, string, string, string];
+  };
+}
+
 export interface Content {
   /** `image`: a page's own share picture (a path on this site; 1200 x 750 unless `imageSize` says otherwise); the others share the site's. */
-  meta: Record<"home" | "apps" | "xedge" | "brand" | "terms" | "privacy" | "support" | "delete-account" | "hungi" | "notFound", { title: string; description: string; image?: string; imageSize?: [number, number] }>;
+  meta: Record<"home" | "apps" | "xedge" | "xedge-model" | "xedge-dataset" | "brand" | "terms" | "privacy" | "support" | "delete-account" | "hungi" | "notFound", { title: string; description: string; image?: string; imageSize?: [number, number] }>;
   nav: {
     skip: string;
     menu: string;
@@ -203,6 +267,7 @@ export interface Content {
   /** The apps index: every product on one page. */
   apps: { title: string; lede: string };
   xedge: XEdgeContent;
+  xedgeModel: XEdgeModelContent;
   hungi: HungiContent;
   terms: Doc;
   privacy: Doc;

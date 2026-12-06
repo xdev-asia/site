@@ -102,6 +102,9 @@ export function XEdge({ c, lang }: { c: Content; lang: Lang }) {
 
       <Section id="tools" title={x.tools.title} lede={x.tools.body} tone="panel">
         <Facts items={x.tools.items} three />
+        <p className="xs-links">
+          <More href={hrefFor("xedge-model", lang)}>{x.tools.model}</More>
+        </p>
       </Section>
 
       <Section id="connections" title={x.optional.title} lede={x.optional.body}>

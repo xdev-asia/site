@@ -17,6 +17,8 @@ interface FrameProps {
 const SECTION: Partial<Record<PageName, "apps" | "brand" | "support">> = {
   apps: "apps",
   xedge: "apps",
+  "xedge-model": "apps",
+  "xedge-dataset": "apps",
   hungi: "apps",
   brand: "brand",
   support: "support",

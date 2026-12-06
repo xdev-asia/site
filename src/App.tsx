@@ -9,6 +9,8 @@ import { Home } from "./pages/Home";
 import { Hungi } from "./pages/Hungi";
 import { NotFound } from "./pages/NotFound";
 import { XEdge } from "./pages/XEdge";
+import { XEdgeDataset } from "./pages/XEdgeDataset";
+import { XEdgeModel } from "./pages/XEdgeModel";
 import type { Lang, PageName } from "./routes";
 
 export const CONTENT: Record<Lang, Content> = { en, vi };
@@ -24,6 +26,10 @@ export function App({ lang, page }: { lang: Lang; page: PageName | null }) {
         <Apps c={c} lang={lang} />
       ) : page === "xedge" ? (
         <XEdge c={c} lang={lang} />
+      ) : page === "xedge-model" ? (
+        <XEdgeModel c={c} lang={lang} />
+      ) : page === "xedge-dataset" ? (
+        <XEdgeDataset c={c} lang={lang} />
       ) : page === "brand" ? (
         <Brand c={c} />
       ) : page === "hungi" ? (
