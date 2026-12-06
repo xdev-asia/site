@@ -2,22 +2,28 @@ import { en } from "./content/en";
 import { vi } from "./content/vi";
 import type { Content } from "./content/types";
 import { Frame } from "./Frame";
+import { Apps } from "./pages/Apps";
 import { Brand } from "./pages/Brand";
 import { DocPage } from "./pages/DocPage";
 import { Home } from "./pages/Home";
 import { Hungi } from "./pages/Hungi";
 import { NotFound } from "./pages/NotFound";
+import { XEdge } from "./pages/XEdge";
 import type { Lang, PageName } from "./routes";
 
 export const CONTENT: Record<Lang, Content> = { en, vi };
 
-/** One route's markup: the bar, main and footer.closing. scripts/routes.mjs renders it to HTML at build time. */
+/** One route's markup: the bar, main and the footer. scripts/routes.mjs renders it to HTML at build time. */
 export function App({ lang, page }: { lang: Lang; page: PageName | null }) {
   const c = CONTENT[lang];
   return (
     <Frame c={c} lang={lang} page={page}>
       {page === "home" ? (
-        <Home c={c} />
+        <Home c={c} lang={lang} />
+      ) : page === "apps" ? (
+        <Apps c={c} lang={lang} />
+      ) : page === "xedge" ? (
+        <XEdge c={c} lang={lang} />
       ) : page === "brand" ? (
         <Brand c={c} />
       ) : page === "hungi" ? (

@@ -1,18 +1,20 @@
+import { Container } from "@xdev-asia/ui";
 import type { Doc } from "../content/types";
 import { Blocks } from "../Rich";
 
 /**
  * A long text page (terms, privacy, support, delete account). Google Play and the App Store link here, so it
- * keeps every section in full: one readable column at 62 characters, the contents beside it on a desktop.
- * It is the one page kind that runs longer than two screens (house rule 3 is for the home page's sections).
+ * keeps every section in full, with the same ids as ever (`/privacy/#xedge` is in store listings).
+ * One readable column of about 68 characters; the contents stay beside it on a desktop and fold into a
+ * <details> above the title on a phone. Only the layout is this file's: the words are content/*.ts.
  */
 export function DocPage({ doc, contentsLabel }: { doc: Doc; contentsLabel: string }) {
   return (
-    <section className="section doc" aria-labelledby="doc-h">
-      <div className="wrap">
-        <div className="grid doc__grid">
-          <nav className="span-3 doc__toc" aria-label={contentsLabel}>
-            <p className="t-label muted">{contentsLabel}</p>
+    <section className="xs-doc" aria-labelledby="doc-h">
+      <Container className="xs-doc__grid" size="lg">
+        <nav className="xs-toc" aria-label={contentsLabel}>
+          <details>
+            <summary>{contentsLabel}</summary>
             <ol>
               {doc.sections.map((s) => (
                 <li key={s.id}>
@@ -20,20 +22,22 @@ export function DocPage({ doc, contentsLabel }: { doc: Doc; contentsLabel: strin
                 </li>
               ))}
             </ol>
-          </nav>
-          <article className="span-8 start-5 doc__body">
+          </details>
+        </nav>
+        <article className="xs-doc__body">
+          <header className="xs-doc__head">
             <h1 id="doc-h">{doc.title}</h1>
-            <p className="t-small muted doc__stamp">{doc.stamp}</p>
-            <p className="t-lead doc__summary">{doc.summary}</p>
-            {doc.sections.map((s) => (
-              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
-                <h2 id={`${s.id}-h`}>{s.title}</h2>
-                <Blocks blocks={s.blocks} />
-              </section>
-            ))}
-          </article>
-        </div>
-      </div>
+            <p className="xs-doc__stamp">{doc.stamp}</p>
+            <p className="xs-doc__summary">{doc.summary}</p>
+          </header>
+          {doc.sections.map((s) => (
+            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
+              <h2 id={`${s.id}-h`}>{s.title}</h2>
+              <Blocks blocks={s.blocks} />
+            </section>
+          ))}
+        </article>
+      </Container>
     </section>
   );
 }

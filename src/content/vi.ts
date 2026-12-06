@@ -1,10 +1,17 @@
 import type { Content } from "./types";
 
-const UPDATED = "Có hiệu lực từ 05/12/2026";
+const UPDATED = "Có hiệu lực từ 06/12/2026";
 
 export const vi: Content = {
   meta: {
-    home: { title: "Trần Đức Duy: Solution Architect làm ứng dụng", description: "Trần Đức Duy thiết kế nền tảng y tế và bảo hiểm, và qua xDev làm công cụ AI như Hungi, trợ lý học ngôn ngữ." },
+    home: { title: "Trần Đức Duy: Solution Architect làm ứng dụng", description: "Trần Đức Duy thiết kế nền tảng y tế và bảo hiểm, và qua xDev làm các ứng dụng như xEdge, trợ lý AI chạy ngay trên máy, và Hungi, trợ lý học ngôn ngữ." },
+    apps: { title: "Sản phẩm · xDev", description: "Các ứng dụng và công cụ cho lập trình viên của xDev: xEdge, Hungi, xDev UI và ML nhìn là hiểu." },
+    xedge: {
+      title: "xEdge: Trợ lý AI trên máy · xDev",
+      description: "xEdge chạy mô hình Gemma 4 của Google ngay trên điện thoại: trò chuyện, hỏi về tài liệu và ảnh, chép lời giọng nói. Dùng được khi không có mạng sau một lần tải mô hình. Không cần tài khoản.",
+      image: "/assets/apps/xedge/share.jpg",
+      imageSize: [1024, 500],
+    },
     terms: { title: "Điều khoản sử dụng · xDev", description: "Điều khoản áp dụng cho mọi ứng dụng, trang web và dịch vụ của xDev." },
     privacy: { title: "Chính sách quyền riêng tư · xDev", description: "Mỗi ứng dụng, trang web và dịch vụ của xDev làm gì với dữ liệu của bạn." },
     support: { title: "Hỗ trợ · xDev", description: "Cách nhận trợ giúp cho ứng dụng của xDev." },
@@ -35,18 +42,30 @@ export const vi: Content = {
     otherLang: "English",
     email: "Email cho Duy",
     seeApps: "Xem sản phẩm",
+    home: "Trang chủ xDev",
+    theme: "Đổi giao diện sáng hoặc tối",
+    footer: "Trang",
   },
   home: {
     title: "Trần Đức Duy, Solution Architect làm ứng dụng",
     lead: "Hơn 10 năm làm sản phẩm phần mềm. Mình thiết kế các nền tảng y tế và bảo hiểm, và qua xDev mình làm công cụ AI, ứng dụng và dạy học.",
     proof: "Đang làm Hungi, trợ lý học ngôn ngữ cho iOS và Android.",
-    artLabel: "Hungi trên điện thoại: chú cún Hungi nghe một câu bạn nói, chấm 92 điểm và tô màu từng chữ, kèm kết quả kiểm tra trình độ 455 trên 600, mức B2.",
     apps: {
       title: "Sản phẩm của xDev.",
       more: "Cho người học và cho lập trình viên.",
+      toolsTitle: "Cho lập trình viên",
       items: {
+        xedge: {
+          label: "xEdge",
+          title: "xEdge là trợ lý AI chạy ngay trên điện thoại",
+          body: "Trò chuyện, hỏi về tài liệu và ảnh, chép lời giọng nói bằng mô hình Gemma 4 của Google, ngay trên máy. Dùng được khi không có mạng sau một lần tải mô hình, không cần tài khoản.",
+          status: "Có trên App Store · Android đang thử nghiệm kín",
+          cta: "Xem xEdge",
+        },
         sayitok: {
           label: "Hungi",
+          status: "Sắp ra mắt",
+          cta: "Xem Hungi",
           title: "Hungi dạy nghe, nói, đọc, viết",
           body: "Trợ lý học ngôn ngữ cho người Việt: chú cún Hungi nghe từng câu bạn nói và chấm ngay. Mỗi bài đi một vòng nói, nghe, đọc, viết. Tiếng Anh từ con số 0 tới C2, tiếng Nhật có các bài đầu. Chưa có trên kho ứng dụng.",
         },
@@ -95,6 +114,101 @@ export const vi: Content = {
     close: {
       title: "Hợp tác, tư vấn kiến trúc và góp ý ứng dụng",
       line: "Viết bằng tiếng Việt hoặc tiếng Anh tới duy@xdev.asia.",
+    },
+  },
+
+  apps: {
+    title: "Sản phẩm của xDev",
+    lede: "Hai ứng dụng cho điện thoại, và hai dự án mã nguồn mở cho lập trình viên.",
+  },
+
+  xedge: {
+    name: "xEdge: Trợ lý AI trên máy",
+    lead: "Trò chuyện, hỏi về tài liệu và ảnh của bạn, chép lời bản ghi âm. Mô hình Gemma 4 của Google chạy ngay trên điện thoại, nên xEdge vẫn dùng được khi không có mạng.",
+    chips: ["Chạy trên máy", "Offline sau một lần tải", "Không cần tài khoản"],
+    heroAlt: "Màn hình Trò chuyện của xEdge: một quả cầu phát sáng, câu hỏi \"Hôm nay bạn cần gì?\", dòng \"Mọi câu trả lời được tạo ngay trên máy bạn, không cần Internet\" và bốn yêu cầu mẫu.",
+    get: {
+      ios: "Tải về trên App Store",
+      iosNoLink: "Có trên App Store — tìm xEdge",
+      android: "Tham gia thử nghiệm Android",
+      note: "xEdge đã có trên App Store cho iPhone và iPad. Bản Android đang thử nghiệm kín trên Google Play.",
+    },
+    local: {
+      title: "Mô hình chạy ngay trên điện thoại.",
+      body: "xEdge chạy mô hình Gemma 4 của Google (giấy phép Apache-2.0) qua LiteRT-LM. Bạn tải mô hình một lần, khoảng 2,6 GB qua Wi-Fi. Sau đó, bốn việc này dùng được khi không có mạng.",
+      items: [
+        { title: "Trò chuyện", body: "Bạn hỏi, câu trả lời được viết ngay trên máy." },
+        { title: "Tài liệu", body: "Thêm tệp PDF, Word hoặc TXT rồi hỏi về nội dung của nó." },
+        { title: "Ảnh", body: "Hỏi về một tấm ảnh." },
+        { title: "Giọng nói", body: "Chép lời bản ghi âm thành chữ, ngay trên máy." },
+      ],
+    },
+    screens: {
+      title: "Bên trong ứng dụng.",
+      note: "Ảnh chụp màn hình thật của ứng dụng, giao diện tối, tiếng Việt.",
+      items: [
+        { key: "chat", caption: "Trò chuyện với mô hình trên máy.", alt: "Màn hình Trò chuyện: đang chọn mô hình Gemma 4 E2B, có các yêu cầu mẫu như viết email xin nghỉ phép, thêm việc cần làm và tính phần trăm, cùng nút 15 công cụ và nút Tài liệu." },
+        { key: "notebook", caption: "Sổ tay giữ việc cần làm, nhắc việc và ghi chú.", alt: "Màn hình Sổ tay: hai việc cần làm, danh sách nhắc việc và ghi chú còn trống, mỗi mục có một câu mẫu để thử nói." },
+        { key: "settings", caption: "Cài đặt mô hình, ngôn ngữ và giao diện.", alt: "Màn hình Cài đặt: mô hình Gemma 4 E2B, cửa sổ context (tự động, 4K, 8K, 16K), ngôn ngữ (Tiếng Việt hoặc English), giao diện (tối, sáng, theo máy) và tự đọc câu trả lời." },
+      ],
+    },
+    tools: {
+      title: "Công cụ quanh trợ lý.",
+      body: "Trợ lý làm được nhiều hơn trả lời. Mỗi mục dưới đây là một phần của ứng dụng.",
+      items: [
+        { title: "Công cụ cho agent", body: "Việc cần làm, ghi chú, nhắc việc, lịch, máy tính và tình trạng máy, trợ lý dùng khi bạn yêu cầu." },
+        { title: "Báo cáo", body: "Báo cáo được viết từ các tài liệu bạn chọn." },
+        { title: "Biểu đồ trong trò chuyện", body: "Biểu đồ cột, đường và tròn, vẽ ngay trong cuộc trò chuyện." },
+        { title: "Tạo ảnh", body: "Ảnh được tạo ngay trên máy." },
+        { title: "Phiên dịch", body: "Việt–Anh, có đọc to bản dịch." },
+        { title: "Sửa ảnh", body: "Bạn mô tả thay đổi, xEdge sửa ảnh theo đó." },
+        { title: "Prompt lab", body: "Nơi thử các prompt." },
+        { title: "So sánh mô hình", body: "Đo một mô hình trên chính máy của bạn." },
+        { title: "ML Lab", body: "Chạy thử một mô hình .tflite." },
+      ],
+    },
+    optional: {
+      title: "Kết nối do bạn tự bật.",
+      body: "Mỗi mục dưới đây là tuỳ chọn và dùng tài khoản hoặc máy chủ của chính bạn.",
+      items: [
+        { title: "Agent Skills", body: "Tệp SKILL.md từ GitHub, dùng làm ngữ cảnh cho prompt." },
+        { title: "Tìm kiếm web", body: "Tìm trên web qua một máy chủ MCP (Exa)." },
+        { title: "Nguồn đám mây", body: "Quyền chỉ đọc tới tài khoản Google Drive, Gmail, OneDrive, Outlook hoặc Dropbox của chính bạn." },
+        { title: "Mô hình đám mây", body: "Kết nối máy chủ tương thích OpenAI của riêng bạn bằng URL và khoá API. Một dải thông báo hiện lên khi tin nhắn rời khỏi máy." },
+      ],
+    },
+    privacy: {
+      title: "Riêng tư từ thiết kế.",
+      body: "Trò chuyện, hỏi tài liệu, ảnh và chép lời giọng nói chạy tại chỗ, với mô hình trên máy của bạn.",
+      points: [
+        "Không cần tài khoản.",
+        "Tìm kiếm web, nguồn đám mây và mô hình đám mây là tuỳ chọn. Một dải thông báo hiện lên khi tin nhắn rời khỏi máy để tới mô hình đám mây.",
+        "Gói miễn phí có quảng cáo. Gói Plus và Pro không có.",
+      ],
+      policy: "Chính sách quyền riêng tư của xEdge",
+      support: "Hỗ trợ",
+    },
+    plans: {
+      title: "Miễn phí, Plus và Pro.",
+      body: "Ở gói miễn phí, trò chuyện và mô hình trên máy không giới hạn.",
+      plans: [
+        { name: "Miễn phí", kind: "Dùng được mọi tính năng", lines: ["Một banner quảng cáo ở Trang chủ", "10 lần tìm kiếm web mỗi ngày", "5 ảnh mỗi ngày", "3 báo cáo mỗi ngày"] },
+        { name: "Plus", kind: "Mua một lần", lines: ["Không quảng cáo", "Hạn mức cao hơn"] },
+        { name: "Pro", kind: "Theo tháng, theo năm hoặc trọn đời", lines: ["Không quảng cáo", "Hạn mức cao nhất"] },
+      ],
+      note: "Giá khác nhau theo cửa hàng và khu vực nên không ghi ở đây. Cửa hàng hiện giá trước khi bạn mua.",
+    },
+    requirements: {
+      title: "Bạn cần gì.",
+      items: [
+        { term: "iPhone và iPad", value: "iOS 17 trở lên. iPhone 15 Pro trở lên, iPad chip M1 trở lên, hoặc iPad mini (A17 Pro)." },
+        { term: "Android", value: "Android 8 trở lên (arm64), đủ RAM cho mô hình." },
+        { term: "Tải mô hình", value: "Khoảng 2,6 GB, một lần, qua Wi-Fi." },
+      ],
+    },
+    contact: {
+      title: "Tải xEdge.",
+      body: "Câu hỏi và góp ý: [asia.xdev@gmail.com](mailto:asia.xdev@gmail.com?subject=xEdge).",
     },
   },
 
@@ -232,7 +346,7 @@ export const vi: Content = {
         id: "paid",
         title: "Tính năng trả phí",
         blocks: [
-          "Các ứng dụng liệt kê trên trang này miễn phí, trừ gói Hungi Plus mô tả ở mục dưới. Nếu chúng tôi có gói hoặc giao dịch trả phí khác, bạn sẽ thấy giá và nội dung trước khi thanh toán, và điều khoản hiển thị tại thời điểm đó áp dụng cho giao dịch.",
+          "Các ứng dụng liệt kê trên trang này dùng miễn phí. Hai ứng dụng có gói trả phí tuỳ chọn, mô tả ở mục của chúng bên dưới: Hungi Plus, và xEdge Plus và Pro. Nếu chúng tôi có gói hoặc giao dịch trả phí khác, bạn sẽ thấy giá và nội dung trước khi thanh toán, và điều khoản hiển thị tại thời điểm đó áp dụng cho giao dịch.",
         ],
       },
       {
@@ -270,7 +384,9 @@ export const vi: Content = {
         id: "xedge",
         title: "xEdge",
         blocks: [
-          "xEdge là trợ lý AI chạy ngay trên điện thoại của xDev. Ứng dụng miễn phí, không quảng cáo và không cần tài khoản.",
+          "xEdge là trợ lý AI chạy ngay trên điện thoại của xDev. Ứng dụng dùng miễn phí và không cần tài khoản.",
+          "**Gói miễn phí.** Gói miễn phí dùng được mọi tính năng. Gói này có quảng cáo: một banner ở Trang chủ, và quảng cáo có thưởng mà bạn có thể chọn xem. Gói có hạn mức mỗi ngày cho tìm kiếm web, tạo ảnh và báo cáo; các hạn mức này có thể thay đổi.",
+          "**Plus và Pro.** Plus là gói mua một lần. Pro là gói đăng ký tự động gia hạn theo tháng hoặc theo năm, hoặc gói trọn đời mua một lần. Cả hai đều bỏ quảng cáo và nâng hạn mức mỗi ngày. Bạn mua qua App Store hoặc Google Play và thấy giá ở đó trước khi thanh toán. Việc tính tiền và hoàn tiền theo quy định của cửa hàng. Gói đăng ký tự gia hạn cho tới khi bạn huỷ trong phần cài đặt tài khoản cửa hàng của bạn.",
           "**Mô hình AI.** xEdge tải các mô hình AI mở (ví dụ Gemma của Google) từ Hugging Face và chạy chúng trên máy bạn. Mỗi mô hình giữ giấy phép riêng, ghi trong ứng dụng.",
           "**Nội dung do AI tạo.** Câu trả lời, bản tóm tắt, bản dịch, bản chép lời và ảnh đã sửa do AI tạo trên máy bạn. Chúng có thể sai, thiếu hoặc đã cũ. Hãy kiểm tra thông tin quan trọng. xEdge không phải lời khuyên chuyên môn, như y tế, pháp lý hay tài chính.",
           "**Việc bạn nhờ làm.** Khi bạn yêu cầu, agent có thể thêm ghi chú, việc cần làm, nhắc việc và sự kiện lịch. Mỗi câu trả lời hiện các bước agent đã làm để bạn kiểm tra.",
@@ -361,7 +477,7 @@ export const vi: Content = {
     title: "Chính sách quyền riêng tư",
     stamp: `Mọi ứng dụng, trang web và dịch vụ của xDev · ${UPDATED}`,
     summary:
-      "Chúng tôi không bán dữ liệu. Các công cụ cho lập trình viên chạy trên thiết bị của bạn, không quảng cáo, không analytics. Hungi lưu tài khoản và tiến độ học trên máy chủ của chúng tôi, có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và bản miễn phí có quảng cáo; mục Hungi bên dưới ghi rõ từng thứ. xEdge chạy AI ngay trên điện thoại và giữ cuộc trò chuyện, tài liệu của bạn ở đó.",
+      "Chúng tôi không bán dữ liệu. Các công cụ cho lập trình viên chạy trên thiết bị của bạn, không quảng cáo, không analytics. Hungi lưu tài khoản và tiến độ học trên máy chủ của chúng tôi, có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và bản miễn phí có quảng cáo; mục Hungi bên dưới ghi rõ từng thứ. xEdge chạy AI ngay trên điện thoại và giữ cuộc trò chuyện, tài liệu của bạn ở đó; gói miễn phí của xEdge có quảng cáo.",
     sections: [
       {
         id: "scope",
@@ -378,7 +494,7 @@ export const vi: Content = {
           {
             list: [
               "Chúng tôi không bán hay cho thuê dữ liệu cá nhân.",
-              "Không quảng cáo, không mã định danh quảng cáo và không analytics, trừ Hungi (xem mục Hungi).",
+              "Không quảng cáo, không mã định danh quảng cáo và không analytics, trừ Hungi và, riêng với quảng cáo ở gói miễn phí, xEdge (xem mục của từng ứng dụng).",
               "Tệp và mã nguồn của bạn được xử lý trên thiết bị của bạn. Chúng tôi không nhận được chúng.",
             ],
           },
@@ -444,10 +560,13 @@ export const vi: Content = {
               "**Agent Skills:** đọc tệp SKILL.md công khai trên GitHub.",
               "**Tìm kiếm web qua MCP, tắt cho tới khi bạn bật:** nội dung agent gửi cho tool, ví dụ câu tìm kiếm, được gửi tới máy chủ bạn đã bật (ví dụ Exa), theo chính sách của nhà cung cấp đó.",
               "**Đọc trang web, tắt cho tới khi bạn bật:** khi agent đọc link bạn đưa (trang web hoặc nguồn tin RSS), xEdge tải trang đó trực tiếp từ website của nó. Website thấy yêu cầu và địa chỉ IP của bạn như với mọi trình duyệt; xEdge không gửi kèm tài khoản hay dữ liệu cá nhân nào khác.",
+              "**Quảng cáo, chỉ ở gói miễn phí:** gói miễn phí hiện một banner quảng cáo ở Trang chủ và quảng cáo có thưởng mà bạn tự chọn xem, do Google AdMob cung cấp. Để hiện quảng cáo, giới hạn số lần hiện và chống gian lận, AdMob nhận mã định danh thiết bị (ví dụ mã định danh quảng cáo), vị trí gần đúng suy từ địa chỉ IP và các tương tác của bạn với quảng cáo, theo [chính sách của Google](https://policies.google.com/technologies/partner-sites). Quảng cáo chỉ được cá nhân hoá khi bạn cho phép: trong hộp hỏi quyền theo dõi trên iPhone (đổi lại trong Cài đặt → Quyền riêng tư & Bảo mật → Theo dõi) và, ở nơi luật yêu cầu, trong hộp đồng ý của Google; nếu không, xEdge chỉ yêu cầu quảng cáo không cá nhân hoá. Cuộc trò chuyện, tài liệu và ảnh của bạn không bao giờ được dùng cho quảng cáo. Ở gói Plus và Pro, xEdge không tải quảng cáo và không khởi động phần mềm quảng cáo.",
+              "**Mua hàng:** gói Plus và Pro được mua qua App Store hoặc Google Play. Apple hoặc Google xử lý thanh toán theo chính sách của họ. xEdge kiểm tra giao dịch của bạn với cửa hàng ngay trên điện thoại để mở gói; xDev không nhận thông tin thanh toán và không lưu lịch sử mua hàng của bạn.",
+              "**Mô hình đám mây, tắt cho tới khi bạn thêm:** bạn có thể thêm máy chủ tương thích OpenAI của riêng mình bằng cách nhập URL và khoá API. Khi bạn trò chuyện với một mô hình trên máy chủ đó, tin nhắn của bạn được gửi tới máy chủ đó, theo chính sách của bên vận hành nó, và ứng dụng hiện một dải thông báo cho biết điều này. Khoá API nằm trong bộ nhớ của ứng dụng trên điện thoại và chỉ được gửi tới đúng máy chủ đó. xEdge không kèm sẵn mô hình đám mây hay khoá nào.",
             ],
           },
           "**Dữ liệu người dùng Google.** xEdge chỉ dùng dữ liệu từ Google API để hiện tệp và thư của bạn và trả lời câu hỏi của bạn trên điện thoại. Ứng dụng không dùng dữ liệu này cho quảng cáo, không bán hay chuyển cho bên khác, và không dùng để huấn luyện mô hình AI. Việc xEdge sử dụng và chuyển thông tin nhận từ Google API tuân thủ [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), bao gồm các yêu cầu Limited Use.",
-          "**Không quảng cáo, không analytics.** xEdge không có quảng cáo, mã định danh quảng cáo hay thống kê sử dụng.",
+          "**Không thống kê sử dụng.** xEdge không có thống kê sử dụng. Mã định danh quảng cáo chỉ được dùng cho quảng cáo ở gói miễn phí, như mô tả ở trên.",
           "**Báo lỗi (chỉ Android).** Nếu bạn bật Cài đặt → Gửi báo cáo lỗi ẩn danh, Firebase Crashlytics (Google) nhận thông tin kỹ thuật về sự cố và về máy, không bao giờ kèm cuộc trò chuyện, ghi chú hay ảnh. Mặc định tắt. Bản Android cũng tải cấu hình từ Firebase Remote Config, tối đa 12 giờ một lần. Bản iPhone không dùng cả hai.",
         ],
       },

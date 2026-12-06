@@ -1,6 +1,6 @@
 // After `vite build`: write one index.html per route and language, prerendered with React, so every URL answers
 // 200 on a static host with its whole page in the HTML (readable without script), its own <title>,
-// description, share tags and lang, and the tasteskill kit's scripts after the markup.
+// description, share tags, language alternates and lang.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,30 +15,42 @@ const vite = await createServer({ root, server: { middlewareMode: true }, appTyp
 const { en } = await vite.ssrLoadModule("/src/content/en.ts");
 const { vi } = await vite.ssrLoadModule("/src/content/vi.ts");
 const { PAGES, LANGS, hrefFor } = await vite.ssrLoadModule("/src/routes.ts");
-const { KIT_SCRIPTS, pageKind } = await vite.ssrLoadModule("/src/kit.ts");
+const { pageKind } = await vite.ssrLoadModule("/src/kit.ts");
 const { render } = await vite.ssrLoadModule("/src/ssr.tsx");
 await vite.close();
 
 const SITE = "https://xdev.asia";
+const LOCALE = { en: "en_US", vi: "vi_VN" };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 // React 19 hoists a <link rel="preload" as="image"> for every eager <img> to the front of the markup; on a
 // static page they would sit in <body> before the header, so they go (the images load from their tags).
 const markup = (lang, name) => render(lang, name).replace(/<link rel="preload" as="image"[^>]*\/>/g, "");
-const kit = KIT_SCRIPTS.map((src) => `<script type="module" src="${src}"></script>`).join("\n    ");
+
+/** The same page in each language, and English as the default, for search engines. */
+const alternates = (name) =>
+  [...LANGS.map((l) => [l, hrefFor(name, l)]), ["x-default", hrefFor(name, "en")]]
+    .map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${href}" />`)
+    .join("\n    ");
 
 function page(lang, name, meta, url) {
+  const [width, height] = meta.imageSize ?? [1200, 750];
   const html = shell
     .replace(/<html lang="[^"]*"/, `<html lang="${lang}" data-page="${pageKind(name)}"`)
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(meta.description)}$2`)
+    .replace(/(<meta property="og:locale" content=")[^"]*(")/, `$1${LOCALE[lang]}$2`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(meta.title)}$2`)
     .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(meta.description)}$2`)
-    // a page with its own share picture (meta.image, 1200 x 750 like the site's); the others keep the shell's
+    // a page with its own share picture (meta.image, with meta.imageSize when it is not 1200 x 750)
     .replace(/(<meta property="og:image" content=")[^"]*(")/, (m, a, b) => (meta.image ? `${a}${SITE}${meta.image}${b}` : m))
+    .replace(/(<meta property="og:image:width" content=")[^"]*(")/, `$1${meta.image ? width : 1200}$2`)
+    .replace(/(<meta property="og:image:height" content=")[^"]*(")/, `$1${meta.image ? height : 750}$2`)
+    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${SITE}${url}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, url ? `$1${SITE}${url}$2` : "$1$2")
-    .replace("<!--app-html-->", `${markup(lang, name)}\n    ${kit}`);
+    .replace("<!--alternates-->", name ? alternates(name) : "")
+    .replace("<!--app-html-->", markup(lang, name));
   // the 404 page has no canonical address
-  return url ? html : html.replace(/\s*<link rel="canonical" href="">/, "");
+  return url ? html : html.replace(/\s*<link rel="canonical" href="">/, "").replace(/\s*<meta property="og:url"[^>]*>/, "").replace("</title>", '</title>\n    <meta name="robots" content="noindex" />');
 }
 
 const content = { en, vi };

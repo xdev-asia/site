@@ -1,20 +1,19 @@
+import { Button, Container } from "@xdev-asia/ui";
 import type { Content } from "../content/types";
 import { hrefFor, type Lang } from "../routes";
 
 export function NotFound({ c, lang }: { c: Content; lang: Lang }) {
   return (
-    <section className="section doc doc--short" aria-labelledby="nf-h">
-      <div className="wrap">
-        <div className="measure stack-4">
+    <section className="xs-section xs-page-top" aria-labelledby="nf-h">
+      <Container size="md">
+        <header className="xs-head">
           <h1 id="nf-h">{c.notFound.title}</h1>
-          <p className="t-lead">{c.notFound.body}</p>
-          <p>
-            <a className="link" href={hrefFor("home", lang)}>
-              {c.notFound.home}
-            </a>
-          </p>
-        </div>
-      </div>
+          <p className="xs-lede">{c.notFound.body}</p>
+        </header>
+        <Button href={hrefFor("home", lang)} variant="primary">
+          {c.notFound.home}
+        </Button>
+      </Container>
     </section>
   );
 }
