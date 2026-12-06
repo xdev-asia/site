@@ -60,8 +60,8 @@ export interface HomeContent {
     /** The grey second sentence of the heading. */
     more: string;
     /** One card per app: its name, a verb-and-object title and one or two sentences (links allowed). */
-    /** `status`: where the app is available, in a few words. `cta`: the words of the link to its product page. */
-    items: Record<"xedge" | "sayitok" | "ui" | "ml", { title: string; body: string; label: string; status?: string; cta?: string }>;
+    /** `status`: where the app is available, in a few words. `cta`: the words of the link to its page. `alt`: what the card's picture shows. */
+    items: Record<"xedge" | "sayitok" | "ui" | "ml", { title: string; body: string; label: string; status?: string; cta?: string; alt?: string }>;
     /** The small heading over the developer tools, under the two product cards. */
     toolsTitle: string;
   };
@@ -85,47 +85,6 @@ export interface HomeContent {
     photoAlt: string;
   };
   close: { title: string; line: string };
-}
-
-/** One part of the Hungi page: a heading, one paragraph, a few short lines, and what its picture shows. */
-export interface HungiFeature {
-  title: string;
-  body: string;
-  /** Short lines under the paragraph (links and **bold** allowed). */
-  points: string[];
-  /** What the picture shows, for screen readers. */
-  alt: string;
-}
-
-/** The product page of Hungi (pages/Hungi.tsx). Picture files, skill colours and link targets live in the page. */
-export interface HungiContent {
-  /** The h1: the app's name as on the stores. */
-  name: string;
-  /** The method in one sentence, under the name. */
-  method: string;
-  lead: string;
-  /** The release state, shown where a store button would stand: the app is not on a store yet. */
-  soon: string;
-  /** The hero's one button, to the first part of the page. */
-  seeInside: string;
-  heroAlt: string;
-  intro: { title: string; body: string; facts: { title: string; body: string }[] };
-  /** Say, hear, read, write: always four, always in this order. */
-  skills: { title: string; body: string; alt: string; items: { name: string; body: string }[]; end: string };
-  call: HungiFeature;
-  lookup: HungiFeature;
-  play: HungiFeature;
-  /** The course: its stages in order, and the topic packs beside it. */
-  path: HungiFeature & { stages: string[]; packsTitle: string; packs: string[] };
-  plus: {
-    title: string;
-    body: string;
-    /** The free plan first, then the Plus plans: a name, a price with its period, and one to three lines. */
-    plans: { name: string; price: string; per: string; lines: string[] }[];
-    notes: string[];
-  };
-  /** Policy and support links, and the release state once more. */
-  more: { title: string; body: string; privacy: string; terms: string; support: string; deleteAccount: string };
 }
 
 /** A short heading with one or two sentences under it. */
@@ -234,7 +193,7 @@ export interface XEdgeModelContent {
 
 export interface Content {
   /** `image`: a page's own share picture (a path on this site; 1200 x 750 unless `imageSize` says otherwise); the others share the site's. */
-  meta: Record<"home" | "apps" | "xedge" | "xedge-model" | "xedge-dataset" | "brand" | "terms" | "privacy" | "support" | "delete-account" | "hungi" | "notFound", { title: string; description: string; image?: string; imageSize?: [number, number] }>;
+  meta: Record<"home" | "apps" | "xedge" | "xedge-model" | "xedge-dataset" | "brand" | "terms" | "privacy" | "support" | "delete-account" | "notFound", { title: string; description: string; image?: string; imageSize?: [number, number] }>;
   nav: {
     skip: string;
     menu: string;
@@ -268,7 +227,6 @@ export interface Content {
   apps: { title: string; lede: string };
   xedge: XEdgeContent;
   xedgeModel: XEdgeModelContent;
-  hungi: HungiContent;
   terms: Doc;
   privacy: Doc;
   support: Doc;
