@@ -9,7 +9,7 @@ import { Checks, More, Phone, Section } from "../ui";
 /*
   The product page of xEdge, at /apps/xedge/. In order: what it is and where to get it; what runs on the
   device; three real screenshots; the tools; the connections that are off until the person turns them on;
-  privacy; the plans (no prices: they differ by store and region); requirements; where to get it, once more.
+  privacy; the plans (no prices: they differ by store and region); how to join the Android test; requirements; where to get it, once more.
   Store addresses come from content/stores.ts. While the App Store address is null, its line is plain text.
 */
 
@@ -34,7 +34,7 @@ function Stores({ c, primary }: { c: Content; primary?: boolean }) {
             {x.get.iosNoLink}
           </p>
         )}
-        <Button href={XEDGE_STORES.android} variant={primary && !XEDGE_STORES.ios ? "primary" : "secondary"} rel="noopener">
+        <Button href="#android" variant={primary && !XEDGE_STORES.ios ? "primary" : "secondary"}>
           {x.get.android}
         </Button>
       </div>
@@ -127,6 +127,20 @@ export function XEdge({ c, lang }: { c: Content; lang: Lang }) {
           ))}
         </div>
         <p className="xs-note">{x.plans.note}</p>
+      </Section>
+
+      <Section id="android" title={x.android.title} lede={x.android.body}>
+        <ol className="xs-steps">
+          {x.android.steps.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>
+                <Inline text={step.body} />
+              </p>
+            </li>
+          ))}
+        </ol>
+        <p className="xs-note">{x.android.note}</p>
       </Section>
 
       <Section id="requirements" title={x.requirements.title} tone="panel">

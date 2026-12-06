@@ -198,6 +198,17 @@ export const en: Content = {
       ],
       note: "Prices vary by store and region, so they are not listed here. The store shows the price before you buy.",
     },
+    android: {
+      title: "Try the Android version.",
+      body: "The Android version is in closed testing on Google Play. You need a Google account, and you do these steps once.",
+      steps: [
+        { title: "Send your Gmail address", body: "Email the Gmail address you use on your Android phone to [asia.xdev@gmail.com](mailto:asia.xdev@gmail.com?subject=xEdge%20Android). We add you to the testers and reply." },
+        { title: "Accept the invitation", body: "Signed in with that account, open the [test page on Google Play](https://play.google.com/apps/testing/asia.xdev.xedge) and choose Become a tester." },
+        { title: "Install from Google Play", body: "Open [xEdge on Google Play](https://play.google.com/store/apps/details?id=asia.xdev.xedge) and choose Install. It can take a few hours after you join before the app shows." },
+        { title: "Send feedback", body: "Send bugs and suggestions to the address above. New versions update through Google Play like any app." },
+      ],
+      note: "You can leave the test at any time on that test page.",
+    },
     requirements: {
       title: "What you need.",
       items: [
