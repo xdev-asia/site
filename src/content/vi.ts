@@ -1,6 +1,6 @@
 import type { Content } from "./types";
 
-const UPDATED = "Có hiệu lực từ 06/12/2026";
+const UPDATED = "Có hiệu lực từ 07/12/2026";
 
 export const vi: Content = {
   meta: {
@@ -504,7 +504,7 @@ export const vi: Content = {
     title: "Chính sách quyền riêng tư",
     stamp: `Mọi ứng dụng, trang web và dịch vụ của xDev · ${UPDATED}`,
     summary:
-      "Chúng tôi không bán dữ liệu. Các công cụ cho lập trình viên chạy trên thiết bị của bạn, không quảng cáo, không analytics. Hungi lưu tài khoản và tiến độ học trên máy chủ của chúng tôi, có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và bản miễn phí có quảng cáo; mục Hungi bên dưới ghi rõ từng thứ. xEdge chạy AI ngay trên điện thoại và giữ cuộc trò chuyện, tài liệu của bạn ở đó; gói miễn phí của xEdge có quảng cáo.",
+      "Chúng tôi không bán dữ liệu. Các công cụ cho lập trình viên chạy trên thiết bị của bạn, không quảng cáo, không analytics. Hungi lưu tài khoản và tiến độ học trên máy chủ của chúng tôi, có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và bản miễn phí có quảng cáo; mục Hungi bên dưới ghi rõ từng thứ. xEdge chạy AI ngay trên điện thoại và giữ cuộc trò chuyện, tài liệu của bạn ở đó; xEdge có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và gói miễn phí có quảng cáo.",
     sections: [
       {
         id: "scope",
@@ -521,7 +521,7 @@ export const vi: Content = {
           {
             list: [
               "Chúng tôi không bán hay cho thuê dữ liệu cá nhân.",
-              "Không quảng cáo, không mã định danh quảng cáo và không analytics, trừ Hungi và, riêng với quảng cáo ở gói miễn phí, xEdge (xem mục của từng ứng dụng).",
+              "Không quảng cáo, không mã định danh quảng cáo và không analytics, trừ Hungi và xEdge (xem mục của từng ứng dụng).",
               "Tệp và mã nguồn của bạn được xử lý trên thiết bị của bạn. Chúng tôi không nhận được chúng.",
             ],
           },
@@ -593,8 +593,8 @@ export const vi: Content = {
             ],
           },
           "**Dữ liệu người dùng Google.** xEdge chỉ dùng dữ liệu từ Google API để hiện tệp và thư của bạn và trả lời câu hỏi của bạn trên điện thoại. Ứng dụng không dùng dữ liệu này cho quảng cáo, không bán hay chuyển cho bên khác, và không dùng để huấn luyện mô hình AI. Việc xEdge sử dụng và chuyển thông tin nhận từ Google API tuân thủ [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), bao gồm các yêu cầu Limited Use.",
-          "**Không thống kê sử dụng.** xEdge không có thống kê sử dụng. Mã định danh quảng cáo chỉ được dùng cho quảng cáo ở gói miễn phí, như mô tả ở trên.",
-          "**Báo lỗi (chỉ Android).** Nếu bạn bật Cài đặt → Gửi báo cáo lỗi ẩn danh, Firebase Crashlytics (Google) nhận thông tin kỹ thuật về sự cố và về máy, không bao giờ kèm cuộc trò chuyện, ghi chú hay ảnh. Mặc định tắt. Bản Android cũng tải cấu hình từ Firebase Remote Config, tối đa 12 giờ một lần. Bản iPhone không dùng cả hai.",
+          "**Thống kê, hiệu năng và báo lỗi (iOS, Android).** Firebase (Google) nhận thống kê sử dụng ẩn danh (màn hình đã mở, tính năng đã dùng, mô hình có sẵn nào bạn dùng, thời gian nạp, tốc độ và mã lỗi của mô hình, cùng mức RAM của máy và ngôn ngữ ứng dụng), số đo thời gian (Firebase Performance Monitoring) và báo cáo sự cố gồm thông tin kỹ thuật về lỗi và về máy (Firebase Crashlytics). Firebase không bao giờ nhận cuộc trò chuyện, câu lệnh, tài liệu, ghi chú, ảnh hay tên tệp của bạn, và xEdge không gửi tên, email hay mã tài khoản. Firebase nhận diện bản cài đặt bằng một mã ngẫu nhiên riêng; dữ liệu này không gắn với bạn, không dùng cho quảng cáo và không dùng để theo dõi bạn. Mã định danh quảng cáo chỉ được dùng cho quảng cáo ở gói miễn phí, như mô tả ở trên. Mặc định bật; tắt bất cứ lúc nào trong ứng dụng: Cài đặt → Quyền riêng tư → Gửi số liệu sử dụng ẩn danh và Gửi báo cáo lỗi ẩn danh.",
+          "**Cấu hình ứng dụng.** Bản Android tải cấu hình từ Firebase Remote Config, tối đa 12 giờ một lần.",
         ],
       },
       {
