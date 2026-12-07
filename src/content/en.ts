@@ -1,6 +1,6 @@
 import type { Content } from "./types";
 
-const UPDATED = "Effective 6 December 2026";
+const UPDATED = "Effective 7 December 2026";
 
 export const en: Content = {
   meta: {
@@ -504,7 +504,7 @@ export const en: Content = {
     title: "Privacy Policy",
     stamp: `All xDev apps, websites and services · ${UPDATED}`,
     summary:
-      "We do not sell data. Our developer tools work on your device, with no advertising and no analytics. Hungi stores your account and learning progress on our server, uses Firebase statistics and crash reports (you can turn them off in the app), and its free version has ads; the Hungi section below lists each one. xEdge runs its AI on your phone and keeps your chats and documents there; its free plan has ads.",
+      "We do not sell data. Our developer tools work on your device, with no advertising and no analytics. Hungi stores your account and learning progress on our server, uses Firebase statistics and crash reports (you can turn them off in the app), and its free version has ads; the Hungi section below lists each one. xEdge runs its AI on your phone and keeps your chats and documents there; it uses Firebase statistics and crash reports (you can turn them off in the app), and its free plan has ads.",
     sections: [
       {
         id: "scope",
@@ -521,7 +521,7 @@ export const en: Content = {
           {
             list: [
               "We do not sell or rent personal data.",
-              "No advertising, advertising identifiers or analytics, except in Hungi and, for ads on its free plan, xEdge (see their sections).",
+              "No advertising, advertising identifiers or analytics, except in Hungi and xEdge (see their sections).",
               "Your files and code are processed on your device. We do not receive them.",
             ],
           },
@@ -593,8 +593,8 @@ export const en: Content = {
             ],
           },
           "**Google user data.** xEdge uses data from Google APIs only to show you your files and emails and to answer your questions on your phone. It does not use this data for ads, does not sell it or pass it to others, and does not use it to train AI models. xEdge's use and transfer of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.",
-          "**No usage analytics.** xEdge has no usage analytics. Advertising identifiers are used only for the ads on the free plan, described above.",
-          "**Crash reports (Android only).** If you turn on Settings → Send anonymous crash reports, Firebase Crashlytics (Google) receives technical details of a crash and of the device, never your chats, notes or photos. It is off by default. The Android app also downloads its settings from Firebase Remote Config, at most every 12 hours. The iPhone app uses neither.",
+          "**Statistics, performance and crash reports (iOS, Android).** Firebase (Google) receives anonymous usage statistics (screens opened, features used, which built-in model you use, and the model's load time, speed and error codes, plus the device's RAM range and app language), performance timings (Firebase Performance Monitoring) and crash reports with technical details of the error and the device (Firebase Crashlytics). It never receives your chats, prompts, documents, notes, photos or file names, and xEdge sends no name, email or account ID. Firebase identifies the app install with its own random ID; this data is not linked to you, not used for ads and not used to track you. Advertising identifiers are used only for the ads on the free plan, described above. This is on by default; turn it off any time in the app: Settings → Privacy → Send anonymous usage stats and Send anonymous crash reports.",
+          "**App settings.** The Android app downloads its settings from Firebase Remote Config, at most every 12 hours.",
         ],
       },
       {
