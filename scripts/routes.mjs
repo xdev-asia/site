@@ -32,6 +32,12 @@ const alternates = (name) =>
     .map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${href}" />`)
     .join("\n    ");
 
+// Ads: only the pages named here load Google AdSense (Auto ads), and the privacy page says which. The publisher
+// id is the one in public/ads.txt. scripts/check.mjs fails when any other page asks Google for the script.
+const ADS_PAGES = ["roadmap"];
+const adsClient = `ca-${readFileSync(join(dist, "ads.txt"), "utf8").match(/pub-\d+/)[0]}`;
+const adsScript = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsClient}" crossorigin="anonymous"></script>`;
+
 function page(lang, name, meta, url) {
   const [width, height] = meta.imageSize ?? [1200, 750];
   const html = shell
@@ -47,7 +53,7 @@ function page(lang, name, meta, url) {
     .replace(/(<meta property="og:image:height" content=")[^"]*(")/, `$1${meta.image ? height : 750}$2`)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${SITE}${url}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, url ? `$1${SITE}${url}$2` : "$1$2")
-    .replace("<!--alternates-->", name ? alternates(name) : "")
+    .replace("<!--alternates-->", [name ? alternates(name) : "", ADS_PAGES.includes(name) ? adsScript : ""].filter(Boolean).join("\n    "))
     .replace("<!--app-html-->", markup(lang, name));
   // the 404 page has no canonical address
   return url ? html : html.replace(/\s*<link rel="canonical" href="">/, "").replace(/\s*<meta property="og:url"[^>]*>/, "").replace("</title>", '</title>\n    <meta name="robots" content="noindex" />');

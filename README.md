@@ -14,6 +14,7 @@ The personal site of Trần Đức Duy (Duy Tran) and xDev: who he is, his perso
 | xEdge (product page) | `/apps/xedge/` | `/vi/apps/xedge/` |
 | xEdge model (results of the fine-tuned model) | `/apps/xedge/model/` | `/vi/apps/xedge/model/` |
 | xEdge dataset browser | `/apps/xedge/model/dataset/` | `/vi/apps/xedge/model/dataset/` |
+| AI Research: LLM, RAG and agent self-study roadmap | `/ai-research/lo-trinh-llm-rag-agent/` | `/vi/ai-research/lo-trinh-llm-rag-agent/` |
 
 English is the default. Each language has its own URL, so a store listing can link to one language. Store listings
 and verifications link to these addresses and to ids in them (`/vi/privacy/#xedge`): keep both.
@@ -29,12 +30,15 @@ the library's tokens: no colour of its own, hairlines instead of shadows, one ac
 (`src/ssr.tsx`) into its own `index.html`, so each URL answers 200 on a static host with the whole page in the
 HTML, with its own title, description, share tags and `hreflang` alternates. `npm run dev` renders the route in the
 browser instead. `npm run check` (after a build) checks the routes, internal links, images, headings and that no
-page asks another host for anything; `node scripts/check.mjs --legal <older dist>` also compares the legal pages'
+page asks another host for anything (but for the ad script on the roadmap page); `node scripts/check.mjs --legal <older dist>` also compares the legal pages'
 text with an older build.
 
-No cookies, no analytics, no third-party requests. The fonts (Mona Sans, Geist Mono, and Be Vietnam Pro 800 for the
+No cookies, no analytics, no third-party requests, with one exception: the roadmap page
+(`ai-research/lo-trinh-llm-rag-agent`, both languages) loads Google AdSense. `scripts/routes.mjs` adds the script
+to that page only, `public/ads.txt` holds the publisher id, and the privacy page says what Google receives there.
+The fonts (Mona Sans, Geist Mono, and Be Vietnam Pro 800 for the
 wordmark) are served from this site (`public/assets/fonts`). The theme follows the system; the theme button keeps the
-visitor's choice in the browser's `localStorage` (never sent anywhere). The only script is the few lines at the end
+visitor's choice in the browser's `localStorage` (never sent anywhere). Our only script is the few lines at the end
 of `src/main.tsx` (theme button, phone menu, the bar's hairline on scroll); every page reads without it.
 
 `public/assets` also still holds the tasteskill kit (2.5.1, MIT) that the previous design loaded (`system.css`,
@@ -55,7 +59,7 @@ the copies.
 NODE_AUTH_TOKEN=<token with read:packages> npm install
 npm run dev        # http://localhost:5173
 npm run build      # dist/
-npm run check      # routes, links, images, headings, no third-party requests
+npm run check      # routes, links, images, headings, third-party requests
 ```
 
 ## Deploy

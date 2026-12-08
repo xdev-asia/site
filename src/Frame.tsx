@@ -14,7 +14,7 @@ interface FrameProps {
 }
 
 /** Which nav word is the current place: a product page lights up "Apps". */
-const SECTION: Partial<Record<PageName, "apps" | "brand" | "support">> = {
+const SECTION: Partial<Record<PageName, "apps" | "brand" | "support" | "research">> = {
   apps: "apps",
   xedge: "apps",
   "xedge-model": "apps",
@@ -22,12 +22,13 @@ const SECTION: Partial<Record<PageName, "apps" | "brand" | "support">> = {
   brand: "brand",
   support: "support",
   "delete-account": "support",
+  roadmap: "research",
 };
 
 /**
  * Every page: the bar (brand, one row of nav words, language, theme), main, the contact band and the footer.
- * The bar is the page's own surface (xdev-ui owner's notes): no band, a hairline only once the page scrolls.
- * Below 768px the nav words move into a <details> menu, which needs no script to open.
+ * The bar is a pill that floats over the page: clear glass at the top, a solid surface with a shadow once the page scrolls.
+ * Below 960px the nav words move into a <details> menu, which needs no script to open.
  */
 export function Frame({ c, lang, page, children }: FrameProps) {
   const home = hrefFor("home", lang);
@@ -38,6 +39,7 @@ export function Frame({ c, lang, page, children }: FrameProps) {
     { key: "apps", href: hrefFor("apps", lang), label: c.nav.apps },
     { key: "work", href: sec("work"), label: c.nav.work },
     { key: "writing", href: sec("writing"), label: c.nav.writing },
+    { key: "research", href: hrefFor("roadmap", lang), label: c.nav.research },
     { key: "brand", href: hrefFor("brand", lang), label: c.nav.brand },
     { key: "support", href: hrefFor("support", lang), label: c.nav.support },
   ];
@@ -129,6 +131,9 @@ export function Frame({ c, lang, page, children }: FrameProps) {
               <div>
                 <h3>{c.footer.xdevTitle}</h3>
                 <ul>
+                  <li>
+                    <a href={hrefFor("roadmap", lang)}>{c.nav.research}</a>
+                  </li>
                   <li>
                     <a href={hrefFor("brand", lang)}>{c.nav.brand}</a>
                   </li>
