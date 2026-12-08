@@ -77,7 +77,7 @@ export function XEdge({ c, lang }: { c: Content; lang: Lang }) {
             </ul>
             <Stores c={c} primary />
           </div>
-          <div className="xs-hero__phone">
+          <div className="xs-hero__phone" data-tilt>
             <Phone src={`${DIR}/screen-chat.webp`} alt={x.heroAlt} eager />
           </div>
         </Container>

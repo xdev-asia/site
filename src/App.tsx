@@ -7,6 +7,7 @@ import { Brand } from "./pages/Brand";
 import { DocPage } from "./pages/DocPage";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
+import { Roadmap } from "./pages/Roadmap";
 import { XEdge } from "./pages/XEdge";
 import { XEdgeDataset } from "./pages/XEdgeDataset";
 import { XEdgeModel } from "./pages/XEdgeModel";
@@ -31,6 +32,8 @@ export function App({ lang, page }: { lang: Lang; page: PageName | null }) {
         <XEdgeDataset c={c} lang={lang} />
       ) : page === "brand" ? (
         <Brand c={c} />
+      ) : page === "roadmap" ? (
+        <Roadmap c={c} />
       ) : page === null ? (
         <NotFound c={c} lang={lang} />
       ) : (

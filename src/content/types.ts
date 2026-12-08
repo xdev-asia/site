@@ -191,9 +191,102 @@ export interface XEdgeModelContent {
   };
 }
 
+/** A free course in the roadmap. Its name, maker and address live in pages/Roadmap.tsx (COURSES). */
+export type CourseId =
+  | "intro-llm"
+  | "hf-llm"
+  | "prompt-eng"
+  | "vllm"
+  | "serving"
+  | "vector-db"
+  | "zoomcamp"
+  | "agents-beginners"
+  | "agentic-ng"
+  | "mcp-dlai"
+  | "anthropic-academy"
+  | "hf-mcp"
+  | "celery"
+  | "owasp-llm"
+  | "quality-safety"
+  | "eval-agents"
+  | "llmops-testing"
+  | "llmops"
+  | "otel-genai"
+  | "langfuse-otel"
+  | "berkeley";
+
+/** One week (or a span of weeks) of the roadmap. Text may hold [label](url) and **bold**. */
+export interface RoadmapWeek {
+  /** The anchor id: "week-0", "week-1"... */
+  id: string;
+  /** The week's number as printed: "0", "11–12". */
+  week: string;
+  title: string;
+  /** What the week is for, in one or two sentences. */
+  goal: string;
+  /** What the week takes from earlier weeks, with [week N](#week-N) links. Read after the label `from`. */
+  from?: string;
+  /** The address of this week's video in the series, once there is one. */
+  video?: string;
+  courses: CourseId[];
+  optional?: CourseId[];
+  /** The hands-on tasks: one checkbox each. */
+  lab: string[];
+  /** The result to have at the end of the week, in a few words for the overview table. */
+  output: string;
+  /** How to know the week is done. */
+  done: string;
+}
+
+/** The self-study roadmap for LLM, RAG and agents (pages/Roadmap.tsx), under AI Research. */
+export interface RoadmapContent {
+  kicker: string;
+  /** The h1. */
+  title: string;
+  stamp: string;
+  summary: string;
+  how: { title: string; points: string[] };
+  /**
+   * The weeks as a map: `heads` name its three columns (courses, week, result), `legend` its marks, and
+   * `phases` group the weeks (by week id) under a name. `lede` says how to use it.
+   */
+  overview: {
+    title: string;
+    lede: string;
+    heads: [string, string, string];
+    legend: { required: string; done: string };
+    phases: { title: string; weeks: string[] }[];
+  };
+  /**
+   * `progress` and `mapCount` hold {done} and {total}, filled in by the page's script; `mapLab` holds {total} and
+   * is what the map shows before the script runs. `close` is the button of the week's drawer. `lessons` holds {n}, the number of lessons listed under a course; `lessonsPlain` is said when none of them has an address of its own. `from` starts the line on what a week reuses; `prev` and `next` name the links to the weeks beside it; `video` is the text of the link to a week's video.
+   */
+  labels: {
+    week: string;
+    courses: string;
+    optional: string;
+    lab: string;
+    done: string;
+    none: string;
+    progress: string;
+    reset: string;
+    mapLab: string;
+    mapCount: string;
+    close: string;
+    from: string;
+    prev: string;
+    next: string;
+    video: string;
+    lessons: string;
+    lessonsPlain: string;
+  };
+  weeks: RoadmapWeek[];
+  notes: { title: string; points: string[] };
+}
+
 export interface Content {
   /** `image`: a page's own share picture (a path on this site; 1200 x 750 unless `imageSize` says otherwise); the others share the site's. */
-  meta: Record<"home" | "apps" | "xedge" | "xedge-model" | "xedge-dataset" | "brand" | "terms" | "privacy" | "support" | "delete-account" | "notFound", { title: string; description: string; image?: string; imageSize?: [number, number] }>;
+  meta: Record<"home" | "apps" | "xedge" | "xedge-model" | "xedge-dataset" | "brand" | "terms" | "privacy" | "support" | "delete-account" | "roadmap" | "notFound", { title: string; description: string; image?: string; imageSize?: [number, number] }>;
   nav: {
     skip: string;
     menu: string;
@@ -215,6 +308,10 @@ export interface Content {
     email: string;
     /** The hero's main action, to the apps. */
     seeApps: string;
+    /** The nav word for the roadmap, the one page under AI Research. */
+    research: string;
+    /** The action on the home page's roadmap block. */
+    seeRoadmap: string;
     home: string;
     /** The button that flips the light and dark themes. */
     theme: string;
@@ -232,6 +329,8 @@ export interface Content {
   support: Doc;
   /** Say It OK (and any app with an account): how to delete the account and its data, with or without the app. */
   "delete-account": Doc;
+  /** AI Research: a free self-study roadmap for LLM, RAG and agents. */
+  roadmap: RoadmapContent;
   notFound: { title: string; body: string; home: string };
   footer: {
     /** One plain line beside the logo. */

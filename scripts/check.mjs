@@ -4,7 +4,8 @@
 //      #fragment names an id on the page it leads to;
 //   3. every <img> has an alt attribute, width and height, and every image but a page's first loads lazily;
 //   4. every page has exactly one <h1>, a <title>, a description, a canonical address and its language alternates;
-//   5. no page asks another host for anything (script, style, image, font, frame): the privacy policy says so.
+//   5. no page asks another host for anything (script, style, image, font, frame), except the one ad script on
+//      the pages in ADS_ROUTES: the privacy policy says both, and must link to each of those pages.
 // With `--legal <dir>` it also compares the visible text and the ids of the legal pages with an older build
 // in <dir> (for example the dist/ of main) and prints every difference.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -15,10 +16,13 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 
 const LANGS = ["", "vi/"];
-const ROUTES = ["", "apps/", "apps/xedge/", "apps/xedge/model/", "apps/xedge/model/dataset/", "brand/", "terms/", "privacy/", "support/", "delete-account/"];
+const ROUTES = ["", "apps/", "apps/xedge/", "apps/xedge/model/", "apps/xedge/model/dataset/", "brand/", "terms/", "privacy/", "support/", "delete-account/", "ai-research/lo-trinh-llm-rag-agent/"];
 const LEGAL = ["terms/", "privacy/", "support/", "delete-account/"];
-const KEEP = ["CNAME", "google798cf88a2dfcdc11.html", "app-ads.txt", ".nojekyll", "404.html"];
+const KEEP = ["CNAME", "google798cf88a2dfcdc11.html", "app-ads.txt", "ads.txt", ".nojekyll", "404.html"];
 const ADS_LINES = ["google.com, pub-4477428104110157, DIRECT, f08c47fec0942fa0"];
+/** The pages that show ads, and the one script they load from another host for it. No other page may. */
+const ADS_ROUTES = ["ai-research/lo-trinh-llm-rag-agent/"];
+const ADS_SCRIPT = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${ADS_LINES[0].match(/pub-\d+/)[0]}`;
 /** Ids that store listings and other sites link to: they must stay. */
 const ANCHORS = { "privacy/": ["xedge", "sayitok"], "terms/": ["xedge", "sayitok", "sayitok-sources"] };
 
@@ -40,8 +44,11 @@ const idsOf = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) =>
 
 // ---------------------------------------------------------------- 1. files
 for (const file of KEEP) if (!existsSync(join(dist, file))) fail(file, "missing from dist");
-const ads = existsSync(join(dist, "app-ads.txt")) ? read(join(dist, "app-ads.txt")).split("\n").map((l) => l.trim()) : [];
-for (const line of ADS_LINES) if (!ads.includes(line)) fail("app-ads.txt", `line missing: ${line}`);
+// app-ads.txt is read for the apps (AdMob), ads.txt for this website (AdSense): the same seller line in both.
+for (const file of ["app-ads.txt", "ads.txt"]) {
+  const ads = existsSync(join(dist, file)) ? read(join(dist, file)).split("\n").map((l) => l.trim()) : [];
+  for (const line of ADS_LINES) if (!ads.includes(line)) fail(file, `line missing: ${line}`);
+}
 
 const pages = [];
 for (const lang of LANGS) {
@@ -96,7 +103,8 @@ for (const { url, lang, route, html } of pages) {
     if (/^(https?:)?\/\//.test(value)) {
       // Another host. A plain link the visitor may follow is fine; anything the page loads by itself is not.
       const loads = name !== "a" && !(name === "link" && /rel="(canonical|alternate)"/.test(tag));
-      if (loads) fail(url, `third-party request: <${name}> ${value}`);
+      const adScript = name === "script" && value === ADS_SCRIPT && ADS_ROUTES.includes(route);
+      if (loads && !adScript) fail(url, `third-party request: <${name}> ${value}`);
       continue;
     }
     if (value.startsWith("#")) {
@@ -114,6 +122,12 @@ for (const { url, lang, route, html } of pages) {
     }
     const fragment = value.split("#")[1];
     if (fragment && file.endsWith(".html") && !idsOf(read(file)).has(fragment)) fail(url, `link to a missing id: ${value}`);
+  }
+  const adScripts = refs.filter((ref) => ref.name === "script" && ref.value === ADS_SCRIPT).length;
+  if (ADS_ROUTES.includes(route) && adScripts !== 1) fail(url, `${adScripts} ad scripts (expected 1)`);
+  // the privacy page must name every page that shows ads
+  if (route === "privacy/") {
+    for (const ad of ADS_ROUTES) if (!html.includes(`href="${url.slice(0, -route.length)}${ad}"`)) fail(url, `no link to the page with ads: ${ad}`);
   }
   if (/url\(\s*["']?https?:/.test(html) || /@import/.test(html)) fail(url, "inline CSS asks another host");
   if (/document\.cookie/.test(html)) fail(url, "inline script touches cookies");

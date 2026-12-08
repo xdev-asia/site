@@ -16,7 +16,7 @@ export function AppCards({ c, lang, level }: { c: Content; lang: Lang; level: 2 
   return (
     <>
       <div className="xs-products">
-        <article className="xs-product" data-app="xedge">
+        <article className="xs-product" data-spot data-app="xedge">
           <div className="xs-product__text">
             <p className="xs-product__id">
               <img src="/assets/apps/xedge/icon.webp" alt="" width={48} height={48} loading="lazy" />
@@ -38,7 +38,7 @@ export function AppCards({ c, lang, level }: { c: Content; lang: Lang; level: 2 
           </div>
         </article>
 
-        <article className="xs-product" data-app="hungi">
+        <article className="xs-product" data-spot data-app="hungi">
           <div className="xs-product__text">
             <p className="xs-product__id">
               <img src="/assets/hungi/icon.png" alt="" width={48} height={48} loading="lazy" />
@@ -74,7 +74,7 @@ export function AppCards({ c, lang, level }: { c: Content; lang: Lang; level: 2 
 
       <Sub className="xs-kicker xs-tools-title">{c.home.apps.toolsTitle}</Sub>
       <div className="xs-tools">
-        <article className="xs-tool">
+        <article className="xs-tool" data-spot>
           <img src="/assets/brand/systems/xdev-ui-icon.svg" alt="" width={40} height={40} loading="lazy" />
           <div>
             <H>{apps.ui.title}</H>
@@ -83,7 +83,7 @@ export function AppCards({ c, lang, level }: { c: Content; lang: Lang; level: 2 
             </p>
           </div>
         </article>
-        <article className="xs-tool">
+        <article className="xs-tool" data-spot>
           <img className="xs-tool__plain" src="/assets/icons/python.svg" alt="" width={40} height={40} loading="lazy" />
           <div>
             <H>{apps.ml.title}</H>
