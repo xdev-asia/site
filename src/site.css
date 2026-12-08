@@ -571,6 +571,11 @@ html:not([data-js]) .xs-theme { display: none; }
 @keyframes xs-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .xs-roadmap .xs-doc__body { max-inline-size: 46rem; }
+/* Auto ads that Google places on the roadmap: give them room, keep them in the text column and say what they are.
+   The ad itself is never hidden or resized here. */
+.xs-roadmap .google-auto-placed { clear: both; max-inline-size: 100%; margin-block: var(--x-space-8); margin-inline: 0; }
+.xs-roadmap .google-auto-placed::before { content: "Advertisement"; display: block; margin-block-end: var(--x-space-2); font: var(--xs-type-small); color: var(--x-color-muted); }
+.xs-roadmap:lang(vi) .google-auto-placed::before { content: "Quảng cáo"; }
 .xs-cover {
   position: relative; isolation: isolate; overflow: hidden; align-content: end;
   padding: 11rem var(--x-space-6) var(--x-space-6); border-radius: var(--xs-radius-stage); box-shadow: var(--xs-shadow-2);
