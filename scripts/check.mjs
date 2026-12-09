@@ -5,7 +5,9 @@
 //   3. every <img> has an alt attribute, width and height, and every image but a page's first loads lazily;
 //   4. every page has exactly one <h1>, a <title>, a description, a canonical address and its language alternates;
 //   5. no page asks another host for anything (script, style, image, font, frame), except the one ad script on
-//      the pages in ADS_ROUTES: the privacy policy says both, and must link to each of those pages.
+//      the pages in ADS_ROUTES: the privacy policy says both, and must link to each of those pages;
+//   6. only the Firebase chunk (src/firebase.ts, loaded by the roadmap page alone) names Google's statistics hosts,
+//      and the privacy policy names Firebase.
 // With `--legal <dir>` it also compares the visible text and the ids of the legal pages with an older build
 // in <dir> (for example the dist/ of main) and prints every difference.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -23,6 +25,8 @@ const ADS_LINES = ["google.com, pub-4477428104110157, DIRECT, f08c47fec0942fa0"]
 /** The pages that show ads, and the one script they load from another host for it. No other page may. */
 const ADS_ROUTES = ["ai-research/lo-trinh-llm-rag-agent/"];
 const ADS_SCRIPT = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${ADS_LINES[0].match(/pub-\d+/)[0]}`;
+/** Hosts that collect statistics: only the Firebase chunk, which the roadmap page alone loads, may name them. */
+const STATS_HOSTS = /firebase(installations|logging|remoteconfig)?\.googleapis\.com|googletagmanager\.com|google-analytics\.com/;
 /** Ids that store listings and other sites link to: they must stay. */
 const ANCHORS = { "privacy/": ["xedge", "sayitok"], "terms/": ["xedge", "sayitok", "sayitok-sources"] };
 
@@ -128,6 +132,7 @@ for (const { url, lang, route, html } of pages) {
   // the privacy page must name every page that shows ads
   if (route === "privacy/") {
     for (const ad of ADS_ROUTES) if (!html.includes(`href="${url.slice(0, -route.length)}${ad}"`)) fail(url, `no link to the page with ads: ${ad}`);
+    if (!html.includes("Firebase Performance Monitoring") || !html.includes("Google Analytics")) fail(url, "does not name the statistics on the roadmap page");
   }
   if (/url\(\s*["']?https?:/.test(html) || /@import/.test(html)) fail(url, "inline CSS asks another host");
   if (/document\.cookie/.test(html)) fail(url, "inline script touches cookies");
@@ -140,7 +145,10 @@ for (const file of readdirSync(join(dist, "assets")).filter((f) => /\.(css|js)$/
   const text = read(join(dist, "assets", file));
   if (file.endsWith(".css") && /(url\(\s*["']?|@import\s+["'])(https?:)?\/\//.test(text)) fail(`assets/${file}`, "CSS asks another host");
   if (/document\.cookie\s*=/.test(text)) fail(`assets/${file}`, "sets a cookie");
+  if (!file.startsWith("firebase-") && STATS_HOSTS.test(text)) fail(`assets/${file}`, "names a statistics host outside the Firebase chunk");
 }
+const firebaseChunks = readdirSync(join(dist, "assets")).filter((f) => /^firebase-.*\.js$/.test(f));
+if (firebaseChunks.length !== 1) fail("assets/", `${firebaseChunks.length} Firebase chunks (expected 1)`);
 if (/(url\(|@import\s+["'])\s*["']?(https?:)?\/\//.test(read(join(dist, "assets/fonts/fonts.css")))) fail("assets/fonts/fonts.css", "fonts are not served from this site");
 
 // ---------------------------------------------------------------- legal text against an older build

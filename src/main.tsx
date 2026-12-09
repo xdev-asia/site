@@ -30,13 +30,22 @@ if (!document.querySelector("body > main")) {
   - with a mouse and no request for less motion, things follow the pointer: [data-tilt] leans toward it,
     [data-spot] lights up under it, [data-parallax] shifts its picture a little (all three only set CSS variables);
   - the roadmap keeps which lab tasks are ticked in this browser (localStorage, never sent), counts them on the
-    page and on its map, and opens a week from the map in a drawer (the week's own section, moved there and back).
+    page and on its map, and opens a week from the map in a drawer (the week's own section, moved there and back);
+  - the roadmap, and no other page, loads Firebase statistics (./firebase.ts).
 */
 const root = document.documentElement;
 
 // The dataset browser is the one part that needs script; its code loads only on its own page.
 const dataset = document.querySelector<HTMLElement>("[data-dataset]");
 if (dataset) void import("./dataset").then(({ startDataset }) => startDataset(dataset));
+
+// Statistics (Firebase Analytics and Performance Monitoring) on the roadmap page only, on the real site only,
+// and not for a browser that asks not to be tracked. The privacy page says so.
+const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
+const optedOut = nav.globalPrivacyControl === true || nav.doNotTrack === "1";
+if (document.querySelector(".xs-roadmap") && location.hostname === "xdev.asia" && !optedOut) {
+  void import("./firebase").then(({ startFirebase }) => startFirebase());
+}
 
 for (const button of document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]")) {
   button.addEventListener("click", () => {
