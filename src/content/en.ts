@@ -346,7 +346,7 @@ export const en: Content = {
         id: "scope",
         title: "What these terms cover",
         blocks: [
-          "These terms are an agreement between you and xDev (\"we\"). They cover every app, website and online service that we publish and that links to this page: the xDev account, the Hungi and xEdge apps and this website. Together we call them \"the apps\".",
+          "These terms are an agreement between you and xDev (\"we\"). They cover every app, website and online service that we publish and that links to this page: the xDev account, the Hungi, xEdge and Hungi Words apps and this website. Together we call them \"the apps\".",
           "By installing or using an app you accept these terms. If you do not accept them, do not use the apps.",
           "An app may add terms of its own, shown in the app or on its store page. Where those differ from this page, the app's own terms apply to that app.",
         ],
@@ -510,7 +510,7 @@ export const en: Content = {
     title: "Privacy Policy",
     stamp: `All xDev apps, websites and services · ${UPDATED}`,
     summary:
-      "We do not sell data. Our developer tools work on your device, with no advertising and no analytics. Hungi stores your account and learning progress on our server, uses Firebase statistics and crash reports (you can turn them off in the app), and its free version has ads; the Hungi section below lists each one. xEdge runs its AI on your phone and keeps your chats and documents there; it uses Firebase statistics and crash reports (you can turn them off in the app), and its free plan has ads.",
+      "We do not sell data. Our developer tools work on your device, with no advertising and no analytics. Hungi stores your account and learning progress on our server, uses Firebase statistics and crash reports (you can turn them off in the app), and its free version has ads; the Hungi section below lists each one. xEdge runs its AI on your phone and keeps your chats and documents there; it uses Firebase statistics and crash reports (you can turn them off in the app), and its free plan has ads. Hungi Words keeps your game progress on your phone, has no account and no analytics, and shows ads.",
     sections: [
       {
         id: "scope",
@@ -527,7 +527,7 @@ export const en: Content = {
           {
             list: [
               "We do not sell or rent personal data.",
-              "No advertising, advertising identifiers or analytics, except in Hungi and xEdge (see their sections).",
+              "No advertising, advertising identifiers or analytics, except in Hungi, xEdge and Hungi Words (see their sections).",
               "Your files and code are processed on your device. We do not receive them.",
             ],
           },
@@ -604,6 +604,21 @@ export const en: Content = {
         ],
       },
       {
+        id: "hungi-words",
+        title: "Hungi Words (iOS)",
+        blocks: [
+          "Hungi Words is a word puzzle game. It needs no account, and you can play it without an Internet connection. xDev has no server for it and receives none of your data.",
+          {
+            list: [
+              "**Only on your phone:** the levels you finished, your points, stars and hints. Deleting the app deletes them.",
+              "**Pronunciation** uses the voice built into your phone.",
+              "**Ads:** Google AdMob shows a banner during play, full-screen ads between some levels, and rewarded ads that you choose to watch for a hint. To show ads, limit how often they appear, measure them and prevent fraud, AdMob receives device identifiers (such as the advertising ID), an approximate location from your IP address, how you interact with the ads, and technical data about the ad software such as its speed and crashes, under [Google's policy](https://policies.google.com/technologies/partner-sites). Ads are personalised only if you allow it: in the iPhone tracking prompt (change it in Settings → Privacy & Security → Tracking) and, where the law requires it, in Google's consent form; otherwise the game asks only for non-personalised ads.",
+            ],
+          },
+          "The game has no analytics of its own and no in-app purchases.",
+        ],
+      },
+      {
         id: "websites",
         title: "This website",
         blocks: [
@@ -629,7 +644,7 @@ export const en: Content = {
       {
         id: "children",
         title: "Children",
-        blocks: ["Our apps are for adults: developer tools, Hungi and xEdge. They are not directed at children, and we do not knowingly collect data from children under 13."],
+        blocks: ["Our apps are for adults: developer tools, Hungi, xEdge and Hungi Words. They are not directed at children, and we do not knowingly collect data from children under 13."],
       },
       {
         id: "changes",
@@ -656,6 +671,7 @@ export const en: Content = {
             list: [
               "Hungi: [duy@xdev.asia](mailto:duy@xdev.asia). To delete your account, see [Delete your Hungi account](/delete-account/).",
               "xEdge: [duy@xdev.asia](mailto:duy@xdev.asia?subject=xEdge). Your chats and documents stay on your phone: delete them in the app, or delete the app to remove everything.",
+              "Hungi Words: [duy@xdev.asia](mailto:duy@xdev.asia?subject=Hungi%20Words). Your progress stays on your phone: delete the app to remove it.",
               "xDev UI: [open an issue](https://github.com/xdev-asia/xdev-ui/issues)",
               "Your account or your data: [duy@xdev.asia](mailto:duy@xdev.asia)",
             ],
