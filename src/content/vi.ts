@@ -1,6 +1,6 @@
 import type { Content } from "./types";
 
-const UPDATED = "Có hiệu lực từ 07/12/2026";
+const UPDATED = "Có hiệu lực từ 23/12/2026";
 
 export const vi: Content = {
   meta: {

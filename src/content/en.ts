@@ -1,6 +1,6 @@
 import type { Content } from "./types";
 
-const UPDATED = "Effective 7 December 2026";
+const UPDATED = "Effective 23 December 2026";
 
 export const en: Content = {
   meta: {
