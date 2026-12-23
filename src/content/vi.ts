@@ -346,7 +346,7 @@ export const vi: Content = {
         id: "scope",
         title: "Phạm vi của điều khoản",
         blocks: [
-          "Điều khoản này là thoả thuận giữa bạn và xDev (\"chúng tôi\"). Nó áp dụng cho mọi ứng dụng, trang web và dịch vụ trực tuyến do chúng tôi phát hành và có dẫn tới trang này: tài khoản xDev, các ứng dụng Hungi, xEdge, Hungi Words và trang web này. Dưới đây gọi chung là \"ứng dụng\".",
+          "Điều khoản này là thoả thuận giữa bạn và xDev (\"chúng tôi\"). Nó áp dụng cho mọi ứng dụng, trang web và dịch vụ trực tuyến do chúng tôi phát hành và có dẫn tới trang này: tài khoản xDev, các ứng dụng Hungi, xEdge, Hungi Words, Hungi Kanji và trang web này. Dưới đây gọi chung là \"ứng dụng\".",
           "Khi cài đặt hoặc sử dụng ứng dụng, bạn chấp nhận điều khoản này. Nếu không chấp nhận, bạn đừng sử dụng ứng dụng.",
           "Một ứng dụng có thể có thêm điều khoản riêng, hiển thị trong ứng dụng hoặc trên trang cửa hàng của nó. Chỗ nào khác với trang này thì điều khoản riêng được áp dụng cho ứng dụng đó.",
         ],
@@ -510,7 +510,7 @@ export const vi: Content = {
     title: "Chính sách quyền riêng tư",
     stamp: `Mọi ứng dụng, trang web và dịch vụ của xDev · ${UPDATED}`,
     summary:
-      "Chúng tôi không bán dữ liệu. Các công cụ cho lập trình viên chạy trên thiết bị của bạn, không quảng cáo, không analytics. Hungi lưu tài khoản và tiến độ học trên máy chủ của chúng tôi, có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và bản miễn phí có quảng cáo; mục Hungi bên dưới ghi rõ từng thứ. xEdge chạy AI ngay trên điện thoại và giữ cuộc trò chuyện, tài liệu của bạn ở đó; xEdge có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và gói miễn phí có quảng cáo. Hungi Words giữ tiến độ chơi trên điện thoại của bạn, không cần tài khoản, không analytics, và có quảng cáo.",
+      "Chúng tôi không bán dữ liệu. Các công cụ cho lập trình viên chạy trên thiết bị của bạn, không quảng cáo, không analytics. Hungi lưu tài khoản và tiến độ học trên máy chủ của chúng tôi, có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và bản miễn phí có quảng cáo; mục Hungi bên dưới ghi rõ từng thứ. xEdge chạy AI ngay trên điện thoại và giữ cuộc trò chuyện, tài liệu của bạn ở đó; xEdge có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và gói miễn phí có quảng cáo. Hungi Words và Hungi Kanji giữ tiến độ chơi trên điện thoại của bạn, không cần tài khoản, không analytics, và có quảng cáo.",
     sections: [
       {
         id: "scope",
@@ -527,7 +527,7 @@ export const vi: Content = {
           {
             list: [
               "Chúng tôi không bán hay cho thuê dữ liệu cá nhân.",
-              "Không quảng cáo, không mã định danh quảng cáo và không analytics, trừ Hungi, xEdge và Hungi Words (xem mục của từng ứng dụng).",
+              "Không quảng cáo, không mã định danh quảng cáo và không analytics, trừ Hungi, xEdge, Hungi Words và Hungi Kanji (xem mục của từng ứng dụng).",
               "Tệp và mã nguồn của bạn được xử lý trên thiết bị của bạn. Chúng tôi không nhận được chúng.",
             ],
           },
@@ -619,6 +619,21 @@ export const vi: Content = {
         ],
       },
       {
+        id: "hungi-kanji",
+        title: "Hungi Kanji (iOS)",
+        blocks: [
+          "Hungi Kanji là game ghép từ tiếng Nhật và tiếng Trung. Game không cần tài khoản và chơi được khi không có mạng. xDev không có máy chủ cho game này và không nhận dữ liệu nào của bạn.",
+          {
+            list: [
+              "**Chỉ nằm trên điện thoại:** các màn đã xong, màn đang chơi, sao, số gợi ý và các lựa chọn của bạn. Xoá ứng dụng là xoá chúng.",
+              "**Phát âm** dùng giọng đọc có sẵn trên điện thoại.",
+              "**Quảng cáo:** Google AdMob hiện quảng cáo toàn màn hình giữa một số màn, và quảng cáo có thưởng mà bạn tự chọn xem để nhận gợi ý. Để hiện quảng cáo, giới hạn số lần hiện, đo lường và chống gian lận, AdMob nhận mã định danh thiết bị (ví dụ mã định danh quảng cáo), vị trí gần đúng suy từ địa chỉ IP, các tương tác của bạn với quảng cáo, và dữ liệu kỹ thuật về phần mềm quảng cáo như tốc độ và sự cố, theo [chính sách của Google](https://policies.google.com/technologies/partner-sites). Quảng cáo chỉ được cá nhân hoá khi bạn cho phép: trong hộp hỏi quyền theo dõi trên iPhone (đổi lại trong Cài đặt → Quyền riêng tư & Bảo mật → Theo dõi) và, ở nơi luật yêu cầu, trong hộp đồng ý của Google; nếu không, game chỉ yêu cầu quảng cáo không cá nhân hoá.",
+            ],
+          },
+          "Game không có analytics riêng và không có mục mua trong ứng dụng.",
+        ],
+      },
+      {
         id: "websites",
         title: "Trang web này",
         blocks: [
@@ -644,7 +659,7 @@ export const vi: Content = {
       {
         id: "children",
         title: "Trẻ em",
-        blocks: ["Các ứng dụng của chúng tôi dành cho người lớn: công cụ cho lập trình viên, Hungi, xEdge và Hungi Words. Chúng không hướng tới trẻ em, và chúng tôi không cố ý thu thập dữ liệu của trẻ em dưới 13 tuổi."],
+        blocks: ["Các ứng dụng của chúng tôi dành cho người lớn: công cụ cho lập trình viên, Hungi, xEdge, Hungi Words và Hungi Kanji. Chúng không hướng tới trẻ em, và chúng tôi không cố ý thu thập dữ liệu của trẻ em dưới 13 tuổi."],
       },
       {
         id: "changes",
@@ -672,6 +687,7 @@ export const vi: Content = {
               "Hungi: [duy@xdev.asia](mailto:duy@xdev.asia). Xoá tài khoản: xem [Xoá tài khoản Hungi](/vi/delete-account/).",
               "xEdge: [duy@xdev.asia](mailto:duy@xdev.asia?subject=xEdge). Cuộc trò chuyện và tài liệu nằm trên điện thoại của bạn: xoá trong ứng dụng, hoặc xoá ứng dụng để xoá hết.",
               "Hungi Words: [duy@xdev.asia](mailto:duy@xdev.asia?subject=Hungi%20Words). Tiến độ chơi nằm trên điện thoại của bạn: xoá ứng dụng là xoá hết.",
+              "Hungi Kanji: [duy@xdev.asia](mailto:duy@xdev.asia?subject=Hungi%20Kanji). Tiến độ chơi nằm trên điện thoại của bạn: xoá ứng dụng là xoá hết.",
               "xDev UI: [mở issue](https://github.com/xdev-asia/xdev-ui/issues)",
               "Tài khoản hoặc dữ liệu của bạn: [duy@xdev.asia](mailto:duy@xdev.asia)",
             ],
