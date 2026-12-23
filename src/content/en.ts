@@ -607,12 +607,13 @@ export const en: Content = {
         id: "hungi-words",
         title: "Hungi Words (iOS)",
         blocks: [
-          "Hungi Words is a word puzzle game. It needs no account, and you can play it without an Internet connection. xDev has no server for it and receives none of your data.",
+          "Hungi Words is a vocabulary game for English, Japanese and Chinese. It needs no account, and you can play it without an Internet connection. xDev has no server for it and receives none of your data.",
           {
             list: [
-              "**Only on your phone:** the levels you finished, your points, stars and hints. Deleting the app deletes them.",
+              "**Only on your phone:** the levels you finished, your points, stars and hints, the words you met and when to review them, the stories you read and your days in a row. Deleting the app deletes them.",
               "**Pronunciation** uses the voice built into your phone.",
-              "**Ads:** Google AdMob shows a banner during play, full-screen ads between some levels, and rewarded ads that you choose to watch for a hint. To show ads, limit how often they appear, measure them and prevent fraud, AdMob receives device identifiers (such as the advertising ID), an approximate location from your IP address, how you interact with the ads, and technical data about the ad software such as its speed and crashes, under [Google's policy](https://policies.google.com/technologies/partner-sites). Ads are personalised only if you allow it: in the iPhone tracking prompt (change it in Settings → Privacy & Security → Tracking) and, where the law requires it, in Google's consent form; otherwise the game asks only for non-personalised ads.",
+              "**The microphone** is used only in Say it aloud (iOS 26 or later), after you allow it and tap the microphone button. Apple's speech recognition hears the word you say on the iPhone itself. The game does not save your voice and does not send it anywhere. If the iPhone does not have the speech model for that language yet, it downloads it from Apple after you tap Download. You can turn the microphone off at any time in Settings; the rest of the game works as before.",
+              "**Ads:** Google AdMob shows full-screen ads between some levels and after some listening rounds, speaking rounds or stories, and rewarded ads that you choose to watch for a hint or a heart, to open a story early, or to keep your days in a row. To show ads, limit how often they appear, measure them and prevent fraud, AdMob receives device identifiers (such as the advertising ID), an approximate location from your IP address, how you interact with the ads, and technical data about the ad software such as its speed and crashes, under [Google's policy](https://policies.google.com/technologies/partner-sites). Ads are personalised only if you allow it: in the iPhone tracking prompt (change it in Settings → Privacy & Security → Tracking) and, where the law requires it, in Google's consent form; otherwise the game asks only for non-personalised ads.",
             ],
           },
           "The game has no analytics of its own and no in-app purchases.",
