@@ -607,12 +607,13 @@ export const vi: Content = {
         id: "hungi-words",
         title: "Hungi Words (iOS)",
         blocks: [
-          "Hungi Words là game ô chữ. Game không cần tài khoản và chơi được khi không có mạng. xDev không có máy chủ cho game này và không nhận dữ liệu nào của bạn.",
+          "Hungi Words là game học từ vựng tiếng Anh, tiếng Nhật và tiếng Trung. Game không cần tài khoản và chơi được khi không có mạng. xDev không có máy chủ cho game này và không nhận dữ liệu nào của bạn.",
           {
             list: [
-              "**Chỉ nằm trên điện thoại:** các màn đã xong, điểm, sao và số gợi ý của bạn. Xoá ứng dụng là xoá chúng.",
+              "**Chỉ nằm trên điện thoại:** các màn đã xong, điểm, sao, số gợi ý, các từ đã gặp và ngày nên ôn lại, các chuyện đã đọc và số ngày học liên tiếp của bạn. Xoá ứng dụng là xoá chúng.",
               "**Phát âm** dùng giọng đọc có sẵn trên điện thoại.",
-              "**Quảng cáo:** Google AdMob hiện quảng cáo toàn màn hình giữa một số màn, và quảng cáo có thưởng mà bạn tự chọn xem để nhận gợi ý. Để hiện quảng cáo, giới hạn số lần hiện, đo lường và chống gian lận, AdMob nhận mã định danh thiết bị (ví dụ mã định danh quảng cáo), vị trí gần đúng suy từ địa chỉ IP, các tương tác của bạn với quảng cáo, và dữ liệu kỹ thuật về phần mềm quảng cáo như tốc độ và sự cố, theo [chính sách của Google](https://policies.google.com/technologies/partner-sites). Quảng cáo chỉ được cá nhân hoá khi bạn cho phép: trong hộp hỏi quyền theo dõi trên iPhone (đổi lại trong Cài đặt → Quyền riêng tư & Bảo mật → Theo dõi) và, ở nơi luật yêu cầu, trong hộp đồng ý của Google; nếu không, game chỉ yêu cầu quảng cáo không cá nhân hoá.",
+              "**Micro** chỉ được dùng trong phần Luyện nói (iOS 26 trở lên), sau khi bạn cho phép và chạm nút micro. Bộ nhận giọng nói của Apple nghe từ bạn đọc ngay trên iPhone. Game không lưu tiếng của bạn và không gửi đi đâu. Nếu iPhone chưa có bộ nhận giọng nói cho thứ tiếng đó, máy tải về từ Apple sau khi bạn bấm Tải về. Bạn có thể tắt micro bất cứ lúc nào trong Cài đặt; các phần khác của game vẫn chạy bình thường.",
+              "**Quảng cáo:** Google AdMob hiện quảng cáo toàn màn hình giữa một số màn và sau một số lượt nghe, lượt nói hoặc chuyện, cùng quảng cáo có thưởng mà bạn tự chọn xem để nhận gợi ý hoặc tim, mở sớm một chuyện, hay giữ số ngày học liên tiếp. Để hiện quảng cáo, giới hạn số lần hiện, đo lường và chống gian lận, AdMob nhận mã định danh thiết bị (ví dụ mã định danh quảng cáo), vị trí gần đúng suy từ địa chỉ IP, các tương tác của bạn với quảng cáo, và dữ liệu kỹ thuật về phần mềm quảng cáo như tốc độ và sự cố, theo [chính sách của Google](https://policies.google.com/technologies/partner-sites). Quảng cáo chỉ được cá nhân hoá khi bạn cho phép: trong hộp hỏi quyền theo dõi trên iPhone (đổi lại trong Cài đặt → Quyền riêng tư & Bảo mật → Theo dõi) và, ở nơi luật yêu cầu, trong hộp đồng ý của Google; nếu không, game chỉ yêu cầu quảng cáo không cá nhân hoá.",
             ],
           },
           "Game không có analytics riêng và không có mục mua trong ứng dụng.",
