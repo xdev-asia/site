@@ -1,6 +1,6 @@
 import type { Content } from "./types";
 
-const UPDATED = "Effective 23 December 2026";
+const UPDATED = "Effective 24 December 2026";
 
 export const en: Content = {
   meta: {
@@ -510,7 +510,7 @@ export const en: Content = {
     title: "Privacy Policy",
     stamp: `All xDev apps, websites and services · ${UPDATED}`,
     summary:
-      "We do not sell data. Our developer tools work on your device, with no advertising and no analytics. Hungi stores your account and learning progress on our server, uses Firebase statistics and crash reports (you can turn them off in the app), and its free version has ads; the Hungi section below lists each one. xEdge runs its AI on your phone and keeps your chats and documents there; it uses Firebase statistics and crash reports (you can turn them off in the app), and its free plan has ads. Hungi Words and Hungi Kanji keep your game progress on your phone, have no account and no analytics, and show ads.",
+      "We do not sell data. Our developer tools work on your device, with no advertising and no analytics. Hungi stores your account and learning progress on our server, uses Firebase statistics and crash reports (you can turn them off in the app), and its free version has ads; the Hungi section below lists each one. xEdge runs its AI on your device and keeps your chats, documents and recordings there; it uses Firebase statistics and crash reports (you can turn them off in the app), and its free plan has ads. Hungi Words and Hungi Kanji keep your game progress on your phone, have no account and no analytics, and show ads.",
     sections: [
       {
         id: "scope",
@@ -576,8 +576,52 @@ export const en: Content = {
       },
       {
         id: "xedge",
-        title: "xEdge (iOS, Android)",
+        title: "xEdge (iPhone, iPad)",
         blocks: [
+          "This section covers xEdge 2.0 and later on iPhone and iPad. xEdge answers with the Apple model built into your device, so there is no chat model to download and no xEdge account. Your chats, documents, photos and recordings are processed on your device; xDev does not receive them. For xEdge 1.x and the Android test version, see [xEdge 1.x](#xedge-1).",
+          "**What stays in the app on your device**",
+          {
+            list: [
+              "**Your content:** chats, notes, to-dos, reminders, trackers, reports, the text of documents and emails you add, scans and images you save, recordings and their transcripts, saved places, and what you let the assistant remember.",
+              "**Recordings:** xEdge records only when you start a recording, and an active recording goes on with the screen locked until you stop it. Turning speech into text, telling speakers apart and summarising happen on your device. The audio stays in the app until you delete it; you can delete the audio and keep the text. xEdge does not record phone calls. Voice questions in chat are turned into text and the audio is then deleted.",
+              "**Spotlight:** so you can find saved items from the Home Screen, xEdge gives iOS their title and the first line of their summary, for its search index on your device. Items recognised as identity documents and codes you scan are left out. Turning on App lock removes these entries.",
+              "**Deleting:** deleting a chat, document or recording removes it from the app. Deleting the app removes the content it keeps on the device. Backups, files you exported, and anything you saved to Photos, Calendar or Contacts stay where they are until you delete them there.",
+              "**Device backups:** if you back up your device to iCloud or a computer, that backup can include xEdge's data, including the sign-in tokens of accounts you connected. xEdge marks saved recording audio and voice packs to be left out.",
+            ],
+          },
+          "**Permissions** are asked when you use the feature that needs them: microphone, speech recognition, camera, photos (Photo cleanup looks through your library on the device), calendar, contacts (to save a contact you confirm), notifications and Face ID. The tracking prompt is separate: on the free plan it appears when you first open the app.",
+          "**xEdge backup (optional).** With the No ads plan you can back up to your own iCloud Drive, or to a file you save where you like. Restoring is free. The backup is encrypted on your device with a password you choose, and xDev does not receive it. It contains chats, notes, to-dos, reminders, trackers, the assistant's memory and schedules, and a few settings, including saved home and work addresses. It does not contain recordings, scans, documents, reports, photos, account sign-ins or purchases. The password is kept in this device's Keychain only while automatic backup is on; turning automatic backup off removes it. Without the password the backup cannot be opened. The file stays in the xEdge folder of your iCloud Drive until you delete it; Apple stores it under its own policy.",
+          "**xEdge goes online for these:**",
+          {
+            list: [
+              "**Voice packs, only if you download them:** the Whisper speech-to-text and speaker-separation files come from Hugging Face. Speech and translation language packs come from Apple. None of your content is sent.",
+              "**Accounts you connect, off until you do:** Google Drive and Gmail, Microsoft 365 (OneDrive, Outlook) and Dropbox. You sign in on the provider's own page. xEdge lists and searches your files or emails and downloads the ones you pick straight to your device; it does not change or delete anything in these accounts. Words you search for there go to that provider. Sign-in tokens stay in the app's storage and are not sent to us. Signing out in xEdge removes the token from your device; to withdraw the permission itself, remove xEdge in your account settings with that provider.",
+              "**Web pages you ask for:** when you give the writing tool a link, or turn on Read web pages for the assistant (off by default) and give it a link, xEdge downloads that page straight from its website. The site sees the request and your IP address, as with any browser; xEdge sends no cookies or account data with it.",
+              "**Exchange rates:** when you ask to convert money, xEdge downloads the day's rate table from Frankfurter (api.frankfurter.dev). The amount and currencies you asked about are not sent.",
+              "**App settings and updates:** when you open or return to the app, it may download two small settings files from xdev.asia and ask the App Store for the latest version, sending only your region's country code. xdev.asia is hosted on GitHub Pages, so GitHub receives your IP address.",
+              "**Maps, calls and messages you ask for:** xEdge opens Google Maps or Apple Maps with the place, or Phone, Messages or Mail with the details filled in. The app that opens handles them under its own policy.",
+              "**Create image:** this opens Apple's Image Playground. Apple, and any other provider whose style you choose there, handles your description under its own policy.",
+              "**Ads, on the free plan only:** Google AdMob shows banner ads on the Today screen (the home screen in 2.0) and list screens, an occasional full-screen ad after a task, report or image is finished, and rewarded ads that you choose to watch. There are no ads inside a chat. To show ads, limit how often they appear and prevent fraud, AdMob receives device identifiers (such as the advertising ID, if you allow tracking), an approximate location from your IP address and your interactions with ads, under [Google's policy](https://policies.google.com/technologies/partner-sites). Ads are personalised only if you allow it: in the tracking prompt (change it in Settings → Privacy & Security → Tracking) and, where the law requires one, in Google's consent message. Otherwise xEdge asks for non-personalised ads, or shows none where consent is required. Your chats, documents, photos and recordings are not used for advertising. On the No ads plan xEdge loads no ads and does not start the ad software.",
+              "**Purchases:** the No ads plan, monthly or one-time, is bought through the App Store. Apple handles the payment under its own policy. xEdge checks your purchase with the App Store on your device; xDev receives no payment details. The statistics below count when a purchase is started or completed, and which product it was.",
+            ],
+          },
+          "**Google user data.** xEdge uses data from Google APIs only to show you your files and emails and to answer your questions on your device. It does not use this data for ads, does not sell it or pass it to others, and does not use it to train AI models. xEdge's use and transfer of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.",
+          "**Statistics, performance and crash reports.** Firebase (Google) receives:",
+          {
+            list: [
+              "usage statistics: screens opened, features used, the speed and error codes of the AI and speech models, purchases as described above, your device's memory range and the app language;",
+              "performance timings (Firebase Performance Monitoring), such as how long the app takes to open. In versions before 2.1 these timings also include the address of network requests the app makes, without the part after \"?\". That can be the address of a web page you asked xEdge to read, the ID of a file or email in an account you connected, or words you searched for in OneDrive. Version 2.1 and later turn this off;",
+              "crash reports with technical details of the error and the device (Firebase Crashlytics).",
+            ],
+          },
+          "xEdge does not put the content of your chats, documents, notes, photos or recordings in these statistics, and sends no name, email address or account ID. Firebase gives the app install its own random ID, and Google works out a general location from the IP address. We do not use this data for ads or to track you. It is on by default; turn it off any time in Settings → Network and privacy → Send anonymous usage stats and Send anonymous crash reports.",
+        ],
+      },
+      {
+        id: "xedge-1",
+        title: "xEdge 1.x (iPhone, iPad, Android)",
+        blocks: [
+          "This section covers xEdge 1.x on iPhone and iPad, and the Android test version. On iPhone and iPad, version 2.0 and later are described in [xEdge (iPhone, iPad)](#xedge).",
           "xEdge runs its AI model on your phone. xDev has no server for xEdge and receives none of your data.",
           {
             list: [
@@ -599,7 +643,7 @@ export const en: Content = {
             ],
           },
           "**Google user data.** xEdge uses data from Google APIs only to show you your files and emails and to answer your questions on your phone. It does not use this data for ads, does not sell it or pass it to others, and does not use it to train AI models. xEdge's use and transfer of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.",
-          "**Statistics, performance and crash reports (iOS, Android).** Firebase (Google) receives anonymous usage statistics (screens opened, features used, which built-in model you use, and the model's load time, speed and error codes, plus the device's RAM range and app language), performance timings (Firebase Performance Monitoring) and crash reports with technical details of the error and the device (Firebase Crashlytics). It never receives your chats, prompts, documents, notes, photos or file names, and xEdge sends no name, email or account ID. Firebase identifies the app install with its own random ID; this data is not linked to you, not used for ads and not used to track you. Advertising identifiers are used only for the ads on the free plan, described above. This is on by default; turn it off any time in the app: Settings → Privacy → Send anonymous usage stats and Send anonymous crash reports.",
+          "**Statistics, performance and crash reports (iOS, Android).** Firebase (Google) receives anonymous usage statistics (screens opened, features used, which built-in model you use, and the model's load time, speed and error codes, plus the device's RAM range and app language), performance timings (Firebase Performance Monitoring) and crash reports with technical details of the error and the device (Firebase Crashlytics). On iPhone and iPad, the performance timings can also include the address of network requests the app makes, without the part after \"?\": for example a web page you asked xEdge to read, the ID of a file or email in an account you connected, or words you searched for in OneDrive. xEdge does not put your chats, prompts, documents, notes or photos in this data, and sends no name, email or account ID. Firebase identifies the app install with its own random ID; this data is not linked to you, not used for ads and not used to track you. Advertising identifiers are used only for the ads on the free plan, described above. This is on by default; turn it off any time in the app: Settings → Privacy → Send anonymous usage stats and Send anonymous crash reports.",
           "**App settings.** The Android app downloads its settings from Firebase Remote Config, at most every 12 hours.",
         ],
       },
