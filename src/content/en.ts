@@ -14,7 +14,7 @@ export const en: Content = {
     },
     "xedge-model": {
       title: "xEdge E2B v1: Gemma 4 tuned for on-device tool calls · xDev",
-      description: "A fine-tune of Google's Gemma 4 E2B that calls xEdge's tools from Vietnamese requests: results on 61 test requests, how it was trained on a MacBook, and what is not done yet.",
+      description: "A fine-tune of Google's Gemma 4 E2B, made for xEdge 1.x, that calls the app's tools from Vietnamese requests: results on 61 test requests, how it was trained on a MacBook, and what is not done yet.",
     },
     "xedge-dataset": {
       title: "xEdge tool-call dataset: 3,000 synthetic conversations · xDev",
@@ -224,9 +224,9 @@ export const en: Content = {
   },
 
   xedgeModel: {
-    kicker: "xEdge · experimental model",
-    title: "A Gemma 4 model tuned to use xEdge's tools",
-    lead: "xEdge runs Google's Gemma 4 E2B on the phone. This is a fine-tuned version that picks the right tool for a Vietnamese request on the first try, without the slow thinking mode. It is an experiment: the files are public, and the app does not use it by default.",
+    kicker: "xEdge 1.x · experimental model",
+    title: "A Gemma 4 model tuned to use the tools of xEdge 1.x",
+    lead: "xEdge 1.x runs Google's Gemma 4 E2B on the phone. This is a fine-tuned version made for it, which picks the right tool for a Vietnamese request on the first try, without the slow thinking mode. It is an experiment, and the files are public. xEdge 2.0 and later use the Apple model built into iPhone and iPad, and do not load this one.",
     chips: [
       "Based on Gemma 4 E2B",
       "Vietnamese and English",
@@ -267,7 +267,7 @@ export const en: Content = {
         { title: "Synthetic data", body: "3,000 conversations written by a script from sentence templates: about 95% Vietnamese and 5% English, across 15 tools. No real user conversations." },
         { title: "A small adapter", body: "A rank-16 LoRA on the attention layers of the language model: 5.4 million trained parameters out of 5.1 billion. The vision and audio parts are untouched." },
         { title: "Two and a half hours", body: "185 steps of 8 conversations, half of the data once. The loss on 40 held-out conversations fell from 0.35 to 0.057." },
-        { title: "A file for phones", body: "The adapter is merged into the model and converted to a 3.12 GB .litertlm file with 4-bit weights, the format xEdge loads." },
+        { title: "A file for phones", body: "The adapter is merged into the model and converted to a 3.12 GB .litertlm file with 4-bit weights, the format xEdge 1.x loads." },
       ],
     },
     samples: {
@@ -278,8 +278,8 @@ export const en: Content = {
       title: "What is not done yet.",
       body: "This is a first version, published so the work can be checked.",
       points: [
-        "The file has not been run inside xEdge on a phone.",
-        "xEdge still uses Google's released Gemma 4 models by default.",
+        "The file has not been run inside xEdge 1.x on a phone.",
+        "xEdge 1.x uses Google's released Gemma 4 models by default, not this one.",
         "The file is 0.5 GB larger than Google's own build of the same model, which uses a mixed 2, 4 and 8-bit scheme.",
         "A fresh test set, written without looking at the training data, is still to be made.",
       ],
