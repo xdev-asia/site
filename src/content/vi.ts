@@ -14,7 +14,7 @@ export const vi: Content = {
     },
     "xedge-model": {
       title: "xEdge E2B v1: Gemma 4 tinh chỉnh để gọi công cụ trên máy · xDev",
-      description: "Bản tinh chỉnh Gemma 4 E2B của Google, gọi công cụ của xEdge từ yêu cầu tiếng Việt: kết quả trên 61 yêu cầu kiểm tra, cách huấn luyện trên một chiếc MacBook, và những việc chưa làm.",
+      description: "Bản tinh chỉnh Gemma 4 E2B của Google, làm cho xEdge 1.x, gọi công cụ của ứng dụng từ yêu cầu tiếng Việt: kết quả trên 61 yêu cầu kiểm tra, cách huấn luyện trên một chiếc MacBook, và những việc chưa làm.",
     },
     "xedge-dataset": {
       title: "Bộ dữ liệu gọi công cụ của xEdge: 3.000 hội thoại tổng hợp · xDev",
@@ -224,9 +224,9 @@ export const vi: Content = {
   },
 
   xedgeModel: {
-    kicker: "xEdge · mô hình thử nghiệm",
-    title: "Mô hình Gemma 4 được tinh chỉnh để dùng công cụ của xEdge",
-    lead: "xEdge chạy mô hình Gemma 4 E2B của Google ngay trên điện thoại. Đây là bản tinh chỉnh, chọn đúng công cụ cho một yêu cầu tiếng Việt ngay lần đầu mà không cần bật chế độ suy nghĩ vốn chậm. Đây là bản thử nghiệm: các tệp đều công khai, và ứng dụng chưa dùng nó làm mặc định.",
+    kicker: "xEdge 1.x · mô hình thử nghiệm",
+    title: "Mô hình Gemma 4 được tinh chỉnh để dùng công cụ của xEdge 1.x",
+    lead: "xEdge 1.x chạy mô hình Gemma 4 E2B của Google ngay trên điện thoại. Đây là bản tinh chỉnh làm cho xEdge 1.x, chọn đúng công cụ cho một yêu cầu tiếng Việt ngay lần đầu mà không cần bật chế độ suy nghĩ vốn chậm. Đây là bản thử nghiệm, các tệp đều công khai. Từ bản 2.0, xEdge dùng mô hình của Apple có sẵn trong iPhone, iPad và không nạp mô hình này.",
     chips: [
       "Dựa trên Gemma 4 E2B",
       "Tiếng Việt và tiếng Anh",
@@ -267,7 +267,7 @@ export const vi: Content = {
         { title: "Dữ liệu tổng hợp", body: "3.000 hội thoại do một đoạn mã viết ra từ các mẫu câu: khoảng 95% tiếng Việt và 5% tiếng Anh, trải trên 15 công cụ. Không có hội thoại thật của người dùng." },
         { title: "Một bộ điều chỉnh nhỏ", body: "LoRA hạng 16 trên các lớp attention của phần ngôn ngữ: 5,4 triệu tham số được huấn luyện trên tổng số 5,1 tỉ. Phần xử lý ảnh và âm thanh giữ nguyên." },
         { title: "Hai tiếng rưỡi", body: "185 bước, mỗi bước 8 hội thoại, đi qua một nửa dữ liệu một lần. Độ lỗi trên 40 hội thoại giữ riêng giảm từ 0,35 xuống 0,057." },
-        { title: "Một tệp cho điện thoại", body: "Bộ điều chỉnh được gộp vào mô hình rồi chuyển thành tệp .litertlm 3,12 GB với trọng số 4-bit, định dạng mà xEdge nạp được." },
+        { title: "Một tệp cho điện thoại", body: "Bộ điều chỉnh được gộp vào mô hình rồi chuyển thành tệp .litertlm 3,12 GB với trọng số 4-bit, định dạng mà xEdge 1.x nạp được." },
       ],
     },
     samples: {
@@ -278,8 +278,8 @@ export const vi: Content = {
       title: "Những việc chưa làm.",
       body: "Đây là phiên bản đầu tiên, được công bố để ai cũng kiểm tra được.",
       points: [
-        "Tệp chưa được chạy trong xEdge trên điện thoại.",
-        "xEdge vẫn dùng các mô hình Gemma 4 gốc của Google làm mặc định.",
+        "Tệp chưa được chạy trong xEdge 1.x trên điện thoại.",
+        "xEdge 1.x mặc định dùng các mô hình Gemma 4 gốc của Google, không dùng bản này.",
         "Tệp nặng hơn bản của chính Google 0,5 GB, vì bản của Google dùng cách nén trộn 2, 4 và 8-bit.",
         "Chưa có bộ kiểm tra mới, được viết mà không nhìn vào dữ liệu huấn luyện.",
       ],
