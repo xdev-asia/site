@@ -59,11 +59,11 @@ export function Checks({ items }: { items: ReactNode[] }) {
   );
 }
 
-/** A phone screenshot (9:20) in a plain bezel. `eager` for the one above the fold. */
-export function Phone({ src, alt, eager, className }: { src: string; alt: string; eager?: boolean; className?: string }) {
+/** A phone screenshot, 720 px wide, in a plain bezel (`height` when it is not 9:20). `eager` for the one above the fold. */
+export function Phone({ src, alt, eager, className, height = 1600 }: { src: string; alt: string; eager?: boolean; className?: string; height?: number }) {
   return (
     <span className={`xs-phone${className ? ` ${className}` : ""}`}>
-      <img src={src} alt={alt} width={720} height={1600} loading={eager ? undefined : "lazy"} decoding="async" />
+      <img src={src} alt={alt} width={720} height={height} loading={eager ? undefined : "lazy"} decoding="async" />
     </span>
   );
 }

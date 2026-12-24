@@ -9,7 +9,8 @@ import { Checks, More, Phone, Section } from "../ui";
 /*
   The product page of xEdge, at /apps/xedge/. In order: what it is and where to get it; what runs on the
   device; three real screenshots; the tools; the connections that are off until the person turns them on;
-  privacy; the plans (no prices: they differ by store and region); how to join the Android test; requirements; where to get it, once more.
+  privacy; the plans (no prices: they differ by region); requirements; where to get it, once more.
+  The screenshots are of the app in the language of the page.
   Store addresses come from content/stores.ts. While the App Store address is null, its line is plain text.
 */
 
@@ -34,9 +35,6 @@ function Stores({ c, primary }: { c: Content; primary?: boolean }) {
             {x.get.iosNoLink}
           </p>
         )}
-        <Button href="#android" variant={primary && !XEDGE_STORES.ios ? "primary" : "secondary"}>
-          {x.get.android}
-        </Button>
       </div>
       <p className="xs-stores__note">{x.get.note}</p>
     </div>
@@ -78,7 +76,7 @@ export function XEdge({ c, lang }: { c: Content; lang: Lang }) {
             <Stores c={c} primary />
           </div>
           <div className="xs-hero__phone" data-tilt>
-            <Phone src={`${DIR}/screen-chat.webp`} alt={x.heroAlt} eager />
+            <Phone src={`${DIR}/screen-home-${lang}.webp`} alt={x.heroAlt} height={1564} eager />
           </div>
         </Container>
       </section>
@@ -92,7 +90,7 @@ export function XEdge({ c, lang }: { c: Content; lang: Lang }) {
           {x.screens.items.map((s) => (
             <li key={s.key}>
               <figure>
-                <Phone src={`${DIR}/screen-${s.key}.webp`} alt={s.alt} />
+                <Phone src={`${DIR}/screen-${s.key}-${lang}.webp`} alt={s.alt} height={1564} />
                 <figcaption>{s.caption}</figcaption>
               </figure>
             </li>
@@ -130,20 +128,6 @@ export function XEdge({ c, lang }: { c: Content; lang: Lang }) {
           ))}
         </div>
         <p className="xs-note">{x.plans.note}</p>
-      </Section>
-
-      <Section id="android" title={x.android.title} lede={x.android.body}>
-        <ol className="xs-steps">
-          {x.android.steps.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p>
-                <Inline text={step.body} />
-              </p>
-            </li>
-          ))}
-        </ol>
-        <p className="xs-note">{x.android.note}</p>
       </Section>
 
       <Section id="requirements" title={x.requirements.title} tone="panel">

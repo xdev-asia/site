@@ -110,19 +110,16 @@ export interface XEdgeContent {
     ios: string;
     /** The words shown without a link while the App Store address is not known. */
     iosNoLink: string;
-    android: string;
-    /** One line under the buttons: the release state on each store. */
+    /** One line under the button: where the app is available. */
     note: string;
   };
   local: { title: string; body: string; items: Fact[] };
-  screens: { title: string; note: string; items: { key: "chat" | "notebook" | "settings"; caption: string; alt: string }[] };
+  screens: { title: string; note: string; items: { key: "ask" | "library" | "find"; caption: string; alt: string }[] };
   /** `model`: the words of the link to the page about the fine-tuned model. */
   tools: { title: string; body: string; items: Fact[]; model: string };
   optional: { title: string; body: string; items: Fact[] };
   privacy: { title: string; body: string; points: string[]; policy: string; support: string };
   plans: { title: string; body: string; plans: { name: string; kind: string; lines: string[] }[]; note: string };
-  /** How to join the Android closed test: numbered steps (links allowed in each `body`), then one note. */
-  android: { title: string; body: string; steps: { title: string; body: string }[]; note: string };
   requirements: { title: string; items: { term: string; value: string }[] };
   /** The last part: where to get the app, and the contact address (links allowed in `body`). */
   contact: { title: string; body: string };
