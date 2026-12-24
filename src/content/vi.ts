@@ -1,6 +1,6 @@
 import type { Content } from "./types";
 
-const UPDATED = "Có hiệu lực từ 23/12/2026";
+const UPDATED = "Có hiệu lực từ 24/12/2026";
 
 export const vi: Content = {
   meta: {
@@ -510,7 +510,7 @@ export const vi: Content = {
     title: "Chính sách quyền riêng tư",
     stamp: `Mọi ứng dụng, trang web và dịch vụ của xDev · ${UPDATED}`,
     summary:
-      "Chúng tôi không bán dữ liệu. Các công cụ cho lập trình viên chạy trên thiết bị của bạn, không quảng cáo, không analytics. Hungi lưu tài khoản và tiến độ học trên máy chủ của chúng tôi, có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và bản miễn phí có quảng cáo; mục Hungi bên dưới ghi rõ từng thứ. xEdge chạy AI ngay trên điện thoại và giữ cuộc trò chuyện, tài liệu của bạn ở đó; xEdge có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và gói miễn phí có quảng cáo. Hungi Words và Hungi Kanji giữ tiến độ chơi trên điện thoại của bạn, không cần tài khoản, không analytics, và có quảng cáo.",
+      "Chúng tôi không bán dữ liệu. Các công cụ cho lập trình viên chạy trên thiết bị của bạn, không quảng cáo, không analytics. Hungi lưu tài khoản và tiến độ học trên máy chủ của chúng tôi, có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và bản miễn phí có quảng cáo; mục Hungi bên dưới ghi rõ từng thứ. xEdge chạy AI ngay trên máy bạn và giữ cuộc trò chuyện, tài liệu, bản ghi âm của bạn ở đó; xEdge có thống kê và báo lỗi Firebase (tắt được trong ứng dụng), và gói miễn phí có quảng cáo. Hungi Words và Hungi Kanji giữ tiến độ chơi trên điện thoại của bạn, không cần tài khoản, không analytics, và có quảng cáo.",
     sections: [
       {
         id: "scope",
@@ -576,8 +576,52 @@ export const vi: Content = {
       },
       {
         id: "xedge",
-        title: "xEdge (iOS, Android)",
+        title: "xEdge (iPhone, iPad)",
         blocks: [
+          "Mục này áp dụng cho xEdge 2.0 trở lên trên iPhone và iPad. xEdge trả lời bằng mô hình của Apple có sẵn trong máy, nên bạn không phải tải mô hình trò chuyện và không cần tài khoản xEdge. Cuộc trò chuyện, tài liệu, ảnh và bản ghi âm được xử lý trên máy bạn; xDev không nhận chúng. Với xEdge 1.x và bản thử trên Android, xem mục [xEdge 1.x](#xedge-1).",
+          "**Những gì nằm trong ứng dụng trên máy bạn**",
+          {
+            list: [
+              "**Nội dung của bạn:** cuộc trò chuyện, ghi chú, việc cần làm, nhắc việc, sổ theo dõi, báo cáo, phần chữ của tài liệu và email bạn thêm, bản quét và ảnh bạn lưu, bản ghi âm và lời chép, địa chỉ đã lưu, và những điều bạn cho trợ lý ghi nhớ.",
+              "**Ghi âm:** xEdge chỉ ghi khi bạn bắt đầu ghi; bản đang ghi vẫn chạy khi khoá màn hình cho tới khi bạn dừng. Việc chép lời, tách người nói và tóm tắt diễn ra trên máy. Âm thanh nằm trong ứng dụng cho tới khi bạn xoá; bạn có thể xoá âm thanh và giữ lại chữ. xEdge không ghi âm cuộc gọi. Câu hỏi bằng giọng nói trong trò chuyện được đổi thành chữ, sau đó âm thanh bị xoá.",
+              "**Spotlight:** để bạn tìm được mục đã lưu từ Màn hình chính, xEdge đưa cho iOS tiêu đề và dòng đầu của tóm tắt, dùng cho chỉ mục tìm kiếm trên máy. Mục được nhận ra là giấy tờ tuỳ thân và mã bạn quét không được đưa vào. Bật Khoá ứng dụng sẽ gỡ các mục này.",
+              "**Xoá:** xoá cuộc trò chuyện, tài liệu hoặc bản ghi âm là gỡ nó khỏi ứng dụng. Xoá ứng dụng là xoá nội dung ứng dụng giữ trên máy. Bản sao lưu, tệp bạn đã xuất, và những gì bạn đã lưu vào Ảnh, Lịch hoặc Danh bạ vẫn còn ở đó cho tới khi bạn tự xoá.",
+              "**Sao lưu của máy:** nếu bạn sao lưu máy vào iCloud hoặc máy tính, bản sao lưu đó có thể chứa dữ liệu của xEdge, kể cả mã đăng nhập của các tài khoản bạn đã kết nối. xEdge đánh dấu để âm thanh ghi âm đã lưu và gói giọng nói không nằm trong đó.",
+            ],
+          },
+          "**Quyền truy cập** được xin khi bạn dùng tính năng cần tới nó: micro, nhận dạng giọng nói, camera, ảnh (Dọn ảnh xem thư viện ảnh ngay trên máy), lịch, danh bạ (để lưu liên hệ mà bạn xác nhận), thông báo và Face ID. Riêng hộp hỏi quyền theo dõi hiện ở lần đầu bạn mở ứng dụng, nếu bạn dùng gói miễn phí.",
+          "**Sao lưu của xEdge (tuỳ chọn).** Với gói Không quảng cáo, bạn có thể sao lưu vào iCloud Drive của chính mình, hoặc ra một tệp lưu ở nơi bạn chọn. Khôi phục thì miễn phí. Bản sao lưu được mã hoá trên máy bằng mật khẩu bạn đặt, và xDev không nhận nó. Trong đó có cuộc trò chuyện, ghi chú, việc cần làm, nhắc việc, sổ theo dõi, trí nhớ và lịch chạy của trợ lý, cùng vài cài đặt, kể cả địa chỉ nhà và nơi làm việc đã lưu. Trong đó không có bản ghi âm, bản quét, tài liệu, báo cáo, ảnh, đăng nhập tài khoản hay giao dịch mua. Mật khẩu chỉ được giữ trong Keychain của máy này khi bạn bật tự động sao lưu; tắt tự động sao lưu là xoá mật khẩu đó. Không có mật khẩu thì không mở được bản sao lưu. Tệp nằm trong thư mục xEdge trên iCloud Drive của bạn cho tới khi bạn xoá; Apple lưu trữ nó theo chính sách của Apple.",
+          "**xEdge kết nối mạng trong các trường hợp sau:**",
+          {
+            list: [
+              "**Gói giọng nói, chỉ khi bạn tải:** tệp chép lời Whisper và tệp tách người nói tải từ Hugging Face. Gói ngôn ngữ cho giọng nói và dịch tải từ Apple. Không gửi nội dung nào của bạn.",
+              "**Tài khoản bạn kết nối, tắt cho tới khi bạn kết nối:** Google Drive và Gmail, Microsoft 365 (OneDrive, Outlook) và Dropbox. Bạn đăng nhập trên trang của chính nhà cung cấp. xEdge liệt kê, tìm tệp hoặc email của bạn và tải những cái bạn chọn thẳng về máy; ứng dụng không sửa hay xoá gì trong các tài khoản này. Từ bạn tìm ở đó được gửi tới nhà cung cấp đó. Mã đăng nhập nằm trong bộ nhớ của ứng dụng và không gửi cho chúng tôi. Đăng xuất trong xEdge là xoá mã đăng nhập khỏi máy; muốn thu hồi hẳn quyền, hãy gỡ xEdge trong phần cài đặt tài khoản ở nhà cung cấp đó.",
+              "**Trang web bạn yêu cầu:** khi bạn đưa link cho công cụ viết, hoặc bật Đọc trang web cho trợ lý (mặc định tắt) rồi đưa link, xEdge tải trang đó trực tiếp từ website của nó. Website thấy yêu cầu và địa chỉ IP của bạn như với mọi trình duyệt; xEdge không gửi kèm cookie hay dữ liệu tài khoản.",
+              "**Tỷ giá:** khi bạn nhờ đổi tiền, xEdge tải bảng tỷ giá trong ngày từ Frankfurter (api.frankfurter.dev). Số tiền và loại tiền bạn hỏi không được gửi đi.",
+              "**Cấu hình và cập nhật:** khi bạn mở hoặc quay lại ứng dụng, ứng dụng có thể tải hai tệp cấu hình nhỏ từ xdev.asia và hỏi App Store phiên bản mới nhất, chỉ gửi mã quốc gia của vùng bạn đặt trên máy. xdev.asia đặt trên GitHub Pages, nên GitHub nhận địa chỉ IP của bạn.",
+              "**Bản đồ, cuộc gọi và tin nhắn bạn yêu cầu:** xEdge mở Google Maps hoặc Apple Maps với địa điểm đó, hoặc mở Điện thoại, Tin nhắn, Mail với nội dung điền sẵn. Ứng dụng được mở xử lý thông tin theo chính sách của nó.",
+              "**Tạo ảnh:** tính năng này mở Image Playground của Apple. Apple, và nhà cung cấp khác nếu bạn chọn kiểu ảnh của họ ở đó, xử lý mô tả của bạn theo chính sách riêng.",
+              "**Quảng cáo, chỉ ở gói miễn phí:** Google AdMob hiện banner ở màn Hôm nay (ở bản 2.0 là màn chính) và các màn danh sách, thỉnh thoảng một quảng cáo toàn màn hình sau khi xong một nhiệm vụ, báo cáo hoặc ảnh, và quảng cáo có thưởng mà bạn tự chọn xem. Trong cuộc trò chuyện không có quảng cáo. Để hiện quảng cáo, giới hạn số lần hiện và chống gian lận, AdMob nhận mã định danh thiết bị (ví dụ mã định danh quảng cáo, nếu bạn cho phép theo dõi), vị trí gần đúng suy từ địa chỉ IP và các tương tác của bạn với quảng cáo, theo [chính sách của Google](https://policies.google.com/technologies/partner-sites). Quảng cáo chỉ được cá nhân hoá khi bạn cho phép: trong hộp hỏi quyền theo dõi (đổi lại trong Cài đặt → Quyền riêng tư & Bảo mật → Theo dõi) và, ở nơi luật yêu cầu, trong hộp đồng ý của Google. Nếu không, xEdge chỉ yêu cầu quảng cáo không cá nhân hoá, hoặc không hiện quảng cáo ở nơi bắt buộc phải có đồng ý. Cuộc trò chuyện, tài liệu, ảnh và bản ghi âm của bạn không được dùng cho quảng cáo. Ở gói Không quảng cáo, xEdge không tải quảng cáo và không khởi động phần mềm quảng cáo.",
+              "**Mua hàng:** gói Không quảng cáo, theo tháng hoặc mua một lần, được mua qua App Store. Apple xử lý thanh toán theo chính sách của Apple. xEdge kiểm tra giao dịch với App Store ngay trên máy; xDev không nhận thông tin thanh toán. Phần thống kê bên dưới có đếm lúc bắt đầu mua, lúc mua xong và sản phẩm nào.",
+            ],
+          },
+          "**Dữ liệu người dùng Google.** xEdge chỉ dùng dữ liệu từ Google API để hiện tệp và thư của bạn và trả lời câu hỏi của bạn trên máy. Ứng dụng không dùng dữ liệu này cho quảng cáo, không bán hay chuyển cho bên khác, và không dùng để huấn luyện mô hình AI. Việc xEdge sử dụng và chuyển thông tin nhận từ Google API tuân thủ [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), bao gồm các yêu cầu Limited Use.",
+          "**Thống kê, hiệu năng và báo lỗi.** Firebase (Google) nhận:",
+          {
+            list: [
+              "thống kê sử dụng: màn hình đã mở, tính năng đã dùng, tốc độ và mã lỗi của mô hình AI và mô hình giọng nói, việc mua hàng như mô tả ở trên, mức bộ nhớ của máy và ngôn ngữ ứng dụng;",
+              "số đo thời gian (Firebase Performance Monitoring), ví dụ thời gian mở ứng dụng. Ở các bản trước 2.1, số đo này còn gồm địa chỉ của các yêu cầu mạng mà ứng dụng gửi, trừ phần sau dấu \"?\". Đó có thể là địa chỉ trang web bạn nhờ xEdge đọc, mã của một tệp hoặc email trong tài khoản bạn đã kết nối, hoặc từ bạn tìm trong OneDrive. Từ bản 2.1, phần này được tắt;",
+              "báo cáo sự cố gồm thông tin kỹ thuật về lỗi và về máy (Firebase Crashlytics).",
+            ],
+          },
+          "xEdge không đưa nội dung cuộc trò chuyện, tài liệu, ghi chú, ảnh hay bản ghi âm vào các thống kê này, và không gửi tên, địa chỉ email hay mã tài khoản. Firebase gán cho bản cài đặt một mã ngẫu nhiên riêng, và Google suy ra vị trí chung từ địa chỉ IP. Chúng tôi không dùng dữ liệu này cho quảng cáo hay để theo dõi bạn. Mặc định bật; tắt bất cứ lúc nào trong Cài đặt → Mạng và riêng tư → Gửi số liệu sử dụng ẩn danh và Gửi báo cáo lỗi ẩn danh.",
+        ],
+      },
+      {
+        id: "xedge-1",
+        title: "xEdge 1.x (iPhone, iPad, Android)",
+        blocks: [
+          "Mục này áp dụng cho xEdge 1.x trên iPhone, iPad và bản thử trên Android. Trên iPhone và iPad, bản 2.0 trở lên được mô tả ở mục [xEdge (iPhone, iPad)](#xedge).",
           "xEdge chạy mô hình AI ngay trên điện thoại của bạn. xDev không có máy chủ cho xEdge và không nhận dữ liệu nào của bạn.",
           {
             list: [
@@ -599,7 +643,7 @@ export const vi: Content = {
             ],
           },
           "**Dữ liệu người dùng Google.** xEdge chỉ dùng dữ liệu từ Google API để hiện tệp và thư của bạn và trả lời câu hỏi của bạn trên điện thoại. Ứng dụng không dùng dữ liệu này cho quảng cáo, không bán hay chuyển cho bên khác, và không dùng để huấn luyện mô hình AI. Việc xEdge sử dụng và chuyển thông tin nhận từ Google API tuân thủ [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), bao gồm các yêu cầu Limited Use.",
-          "**Thống kê, hiệu năng và báo lỗi (iOS, Android).** Firebase (Google) nhận thống kê sử dụng ẩn danh (màn hình đã mở, tính năng đã dùng, mô hình có sẵn nào bạn dùng, thời gian nạp, tốc độ và mã lỗi của mô hình, cùng mức RAM của máy và ngôn ngữ ứng dụng), số đo thời gian (Firebase Performance Monitoring) và báo cáo sự cố gồm thông tin kỹ thuật về lỗi và về máy (Firebase Crashlytics). Firebase không bao giờ nhận cuộc trò chuyện, câu lệnh, tài liệu, ghi chú, ảnh hay tên tệp của bạn, và xEdge không gửi tên, email hay mã tài khoản. Firebase nhận diện bản cài đặt bằng một mã ngẫu nhiên riêng; dữ liệu này không gắn với bạn, không dùng cho quảng cáo và không dùng để theo dõi bạn. Mã định danh quảng cáo chỉ được dùng cho quảng cáo ở gói miễn phí, như mô tả ở trên. Mặc định bật; tắt bất cứ lúc nào trong ứng dụng: Cài đặt → Quyền riêng tư → Gửi số liệu sử dụng ẩn danh và Gửi báo cáo lỗi ẩn danh.",
+          "**Thống kê, hiệu năng và báo lỗi (iOS, Android).** Firebase (Google) nhận thống kê sử dụng ẩn danh (màn hình đã mở, tính năng đã dùng, mô hình có sẵn nào bạn dùng, thời gian nạp, tốc độ và mã lỗi của mô hình, cùng mức RAM của máy và ngôn ngữ ứng dụng), số đo thời gian (Firebase Performance Monitoring) và báo cáo sự cố gồm thông tin kỹ thuật về lỗi và về máy (Firebase Crashlytics). Trên iPhone và iPad, số đo thời gian còn có thể gồm địa chỉ của các yêu cầu mạng mà ứng dụng gửi, trừ phần sau dấu \"?\": ví dụ trang web bạn nhờ xEdge đọc, mã của một tệp hoặc email trong tài khoản bạn đã kết nối, hoặc từ bạn tìm trong OneDrive. xEdge không đưa cuộc trò chuyện, câu lệnh, tài liệu, ghi chú hay ảnh của bạn vào dữ liệu này, và không gửi tên, email hay mã tài khoản. Firebase nhận diện bản cài đặt bằng một mã ngẫu nhiên riêng; dữ liệu này không gắn với bạn, không dùng cho quảng cáo và không dùng để theo dõi bạn. Mã định danh quảng cáo chỉ được dùng cho quảng cáo ở gói miễn phí, như mô tả ở trên. Mặc định bật; tắt bất cứ lúc nào trong ứng dụng: Cài đặt → Quyền riêng tư → Gửi số liệu sử dụng ẩn danh và Gửi báo cáo lỗi ẩn danh.",
           "**Cấu hình ứng dụng.** Bản Android tải cấu hình từ Firebase Remote Config, tối đa 12 giờ một lần.",
         ],
       },
