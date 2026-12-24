@@ -34,7 +34,7 @@ export function AppCards({ c, lang, level }: { c: Content; lang: Lang; level: 2 
             <More href={hrefFor("xedge", lang)}>{apps.xedge.cta}</More>
           </div>
           <div className="xs-product__art xs-product__art--phone">
-            <Phone src="/assets/apps/xedge/screen-chat.webp" alt={c.xedge.heroAlt} />
+            <Phone src={`/assets/apps/xedge/screen-home-${lang}.webp`} alt={c.xedge.heroAlt} height={1564} />
           </div>
         </article>
 
