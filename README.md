@@ -19,8 +19,9 @@ The personal site of Trần Đức Duy (Duy Tran) and xDev: who he is, his perso
 English is the default. Each language has its own URL, so a store listing can link to one language. Store listings
 and verifications link to these addresses and to ids in them (`/vi/privacy/#xedge`): keep both.
 
-`/ui/` is a short address that forwards to [ui.xdev.asia](https://ui.xdev.asia) (`public/ui/index.html`); the xDev UI site
-is built and deployed from its own repository.
+`/ui/` is the xDev UI site: its home page, Storybook and showcases, in English (the studio template in Vietnamese). Its source
+is [`xdev-asia/xdev-ui`](https://github.com/xdev-asia/xdev-ui); the deploy builds it from `main` there. Its first address,
+ui.xdev.asia, forwards here.
 
 ## Stack
 
@@ -62,10 +63,13 @@ the copies.
 NODE_AUTH_TOKEN=<token with read:packages> npm install
 npm run dev        # http://localhost:5173
 npm run build      # dist/
+# xDev UI into dist/ui/, from a checkout of xdev-asia/xdev-ui (the check needs it):
+DEMO_BASE=/ui/ corepack pnpm -C ../xdev-ui build:demo && node scripts/ui.mjs ../xdev-ui/dist-demo
 npm run check      # routes, links, images, headings, third-party requests
 ```
 
 ## Deploy
 
-`.github/workflows/pages.yml` builds and deploys to GitHub Pages on a push to `main`. `public/CNAME` sets the
+`.github/workflows/pages.yml` builds and deploys to GitHub Pages on a push to `main`, and every half hour when `main` of
+`xdev-asia/xdev-ui` has a commit that `/ui/version.txt` does not name. *Run workflow* deploys at once. `public/CNAME` sets the
 domain to `xdev.asia`.

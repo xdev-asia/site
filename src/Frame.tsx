@@ -119,7 +119,7 @@ export function Frame({ c, lang, page, children }: FrameProps) {
                     <a href={HUNGI_SITE[lang]}>Hungi</a>
                   </li>
                   <li>
-                    <a href="https://ui.xdev.asia">xDev UI</a>
+                    <a href="/ui/">xDev UI</a>
                   </li>
                   <li>
                     <a href="https://github.com/tdduydev/ml-nhin-la-hieu" lang="vi">
