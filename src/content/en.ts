@@ -82,7 +82,7 @@ export const en: Content = {
         ui: {
           label: "xDev UI",
           title: "xDev UI styles xDev apps",
-          body: "Design tokens and React components for xDev apps. Docs at [ui.xdev.asia](https://ui.xdev.asia), source on [GitHub](https://github.com/xdev-asia/xdev-ui).",
+          body: "Design tokens and React components for xDev apps. Docs at [xdev.asia/ui](/ui/), source on [GitHub](https://github.com/xdev-asia/xdev-ui).",
         },
         ml: {
           label: "ML nhìn là hiểu",

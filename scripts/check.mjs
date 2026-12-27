@@ -7,7 +7,8 @@
 //   5. no page asks another host for anything (script, style, image, font, frame), except the one ad script on
 //      the pages in ADS_ROUTES: the privacy policy says both, and must link to each of those pages;
 //   6. only the Firebase chunk (src/firebase.ts, loaded by the roadmap page alone) names Google's statistics hosts,
-//      and the privacy policy names Firebase.
+//      and the privacy policy names Firebase;
+//   7. the xDev UI site is in dist/ui (scripts/ui.mjs), built for that path, and asks no other host either.
 // With `--legal <dir>` it also compares the visible text and the ids of the legal pages with an older build
 // in <dir> (for example the dist/ of main) and prints every difference.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -150,6 +151,28 @@ for (const file of readdirSync(join(dist, "assets")).filter((f) => /\.(css|js)$/
 const firebaseChunks = readdirSync(join(dist, "assets")).filter((f) => /^firebase-.*\.js$/.test(f));
 if (firebaseChunks.length !== 1) fail("assets/", `${firebaseChunks.length} Firebase chunks (expected 1)`);
 if (/(url\(|@import\s+["'])\s*["']?(https?:)?\/\//.test(read(join(dist, "assets/fonts/fonts.css")))) fail("assets/fonts/fonts.css", "fonts are not served from this site");
+
+// ---------------------------------------------------------------- 7. xDev UI at /ui/
+const UI = ["", "storybook/", "showcase/admin/", "showcase/portal/", "showcase/studio/"];
+for (const path of UI) {
+  const file = join(dist, "ui", path, "index.html");
+  if (!existsSync(file)) {
+    fail(`/ui/${path}`, "no index.html in dist: run scripts/ui.mjs first (see README)");
+    continue;
+  }
+  for (const [tag] of read(file).matchAll(/<(link|script|img|source|iframe)\b[^>]*>/g)) {
+    const value = attr(tag, "src") ?? attr(tag, "href") ?? "";
+    if (/^(https?:)?\/\//.test(value)) {
+      if (!/rel="canonical"/.test(tag)) fail(`/ui/${path}`, `third-party request: ${value}`);
+    } else if (value.startsWith("/") ? !fileFor(value) : value && !value.startsWith("data:") && !fileFor(new URL(value, `https://xdev.asia/ui/${path}`).pathname)) {
+      fail(`/ui/${path}`, `missing file (was it built with DEMO_BASE=/ui/?): ${value}`);
+    }
+  }
+}
+if (!existsSync(join(dist, "ui/version.txt"))) fail("/ui/version.txt", "missing from dist");
+for (const name of existsSync(join(dist, "ui")) ? readdirSync(join(dist, "ui"), { recursive: true }) : []) {
+  if (name.endsWith(".css") && /(url\(\s*["']?|@import\s*["'])(https?:)?\/\//.test(read(join(dist, "ui", name)))) fail(`/ui/${name}`, "CSS asks another host");
+}
 
 // ---------------------------------------------------------------- legal text against an older build
 /** The visible text of <main>, one line per block element, in document order. */

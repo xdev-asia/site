@@ -82,7 +82,7 @@ export const vi: Content = {
         ui: {
           label: "xDev UI",
           title: "xDev UI làm nên giao diện xDev",
-          body: "Design token và component React cho các ứng dụng xDev. Tài liệu ở [ui.xdev.asia](https://ui.xdev.asia), mã nguồn trên [GitHub](https://github.com/xdev-asia/xdev-ui).",
+          body: "Design token và component React cho các ứng dụng xDev. Tài liệu ở [xdev.asia/ui](/ui/), mã nguồn trên [GitHub](https://github.com/xdev-asia/xdev-ui).",
         },
         ml: {
           label: "ML nhìn là hiểu",

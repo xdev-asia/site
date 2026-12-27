@@ -3,15 +3,57 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # /ui/ is built from the main of xdev-asia/xdev-ui: look there for a new commit.
+    - cron: "13,43 * * * *"
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # a scheduled look must not stop a deploy that is running
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 jobs:
+  look:
+    runs-on: ubuntu-latest
+    outputs:
+      ui: ${{ steps.look.outputs.ui }}
+      deploy: ${{ steps.look.outputs.deploy }}
+    steps:
+      - id: look
+        run: |
+          ui=$(git ls-remote https://github.com/xdev-asia/xdev-ui refs/heads/main | cut -f1)
+          live=$(curl -fsS https://xdev.asia/ui/version.txt || true)
+          test -n "$ui"
+          echo "ui=$ui" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$ui" = "$live" ]; then deploy=false; else deploy=true; fi
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+          echo "xdev-ui main $ui, live ${live:-none}, deploy $deploy"
+  ui:
+    needs: look
+    if: needs.look.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: xdev-asia/xdev-ui
+          ref: ${{ needs.look.outputs.ui }}
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:demo
+        env:
+          DEMO_BASE: /ui/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ui
+          path: dist-demo
+          retention-days: 1
+          if-no-files-found: error
   build:
+    needs: [look, ui]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,6 +63,11 @@ jobs:
       - run: npm install
       - run: npm run typecheck
       - run: npm run build
+      - uses: actions/download-artifact@v8
+        with:
+          name: ui
+          path: ui-site
+      - run: node scripts/ui.mjs ui-site ${{ needs.look.outputs.ui }}
       - run: npm run check
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -28,6 +75,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
