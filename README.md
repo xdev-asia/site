@@ -19,6 +19,9 @@ The personal site of Trần Đức Duy (Duy Tran) and xDev: who he is, his perso
 English is the default. Each language has its own URL, so a store listing can link to one language. Store listings
 and verifications link to these addresses and to ids in them (`/vi/privacy/#xedge`): keep both.
 
+`/ui/` is a short address that forwards to [ui.xdev.asia](https://ui.xdev.asia) (`public/ui/index.html`); the xDev UI site
+is built and deployed from its own repository.
+
 ## Stack
 
 React 19 and Vite, on the xDev design system [`@xdev-asia/ui`](https://github.com/xdev-asia/xdev-ui): its stylesheet
